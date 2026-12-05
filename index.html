@@ -168,11 +168,119 @@ dialog[open]::backdrop{animation:veil-ast .2s ease-out both}
 
 .skip{position:fixed}
 
+
+
+/* Hub navigation: one view at a time, with native links and safe-area spacing. */
+html{scroll-behavior:auto}
+.route-dock{display:none}
+.route-view:focus,.view-title:focus{outline:none}
+body.routed main{min-height:calc(100svh - 142px)}
+body.routed .route-view:not([hidden]){animation:route-in .28s cubic-bezier(.2,.65,.35,1) both}
+@keyframes route-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.top .nav{gap:5px}
+.top .nav a{padding:10px 13px;border-radius:5px;font-weight:700;line-height:1.2}
+.top .nav a::after{bottom:5px;left:13px;right:13px}
+.top .nav a[aria-current=page]{background:#2b2b2b;color:#f1f1f1}
+.top .nav a[aria-current=page]::after{display:none}
+body.routed .top .nav a:focus-visible, .route-dock a:focus-visible{outline-offset:2px}
+body.routed .hero{padding-top:15px}
+body.routed .hero-box,body.routed .hero-art{min-height:0}
+body.routed .hero-copy{padding-top:22px;padding-bottom:12px}
+body.routed .hero h1{margin-top:10px}
+body.routed .hero .hero-art{aspect-ratio:2.38}
+body.routed .hero-art>.hero-blueprint{margin-top:-6px}
+body.routed .hero-bar{max-width:none}
+.quick{display:none}
+body.routed .quick{margin-top:8px;display:grid;gap:9px;background:#171717;border:1px solid #353535;border-radius:6px;padding:10px}
+.quick h2{font-size:.83rem;letter-spacing:-.01em}
+.quick-controls{display:flex;gap:6px;flex-wrap:wrap}
+.quick-controls a,.filter{min-height:44px;padding:7px 9px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #414141;border-radius:5px;background:#202020;color:#eee;font-size:.74rem;font-weight:700;line-height:1.15;text-decoration:none}
+.quick-controls a:hover,.filter:hover{border-color:#aaa;background:#2b2b2b}
+.quick-controls .icon,.filter .icon{width:.88rem;height:.88rem}
+.quick-controls a:nth-child(3){color:#d0d0d0;background:transparent}
+.section-intro{border-bottom:1px solid #373737;padding-bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+body.routed .route-page{padding-top:25px}
+.route-page h2,.contact h2{line-height:1.01}
+.route-index{color:#b0b0b0;font-family:monospace;font-weight:700;font-size:.72rem;letter-spacing:.11em;white-space:nowrap}
+.filterbar{display:none}
+body.routed .filterbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 13px}
+.filter[aria-current=true]{background:#ececec;color:#111;border-color:#ececec}
+.filter-note{color:#c9c9c9;font-size:.80rem;line-height:1.48;margin:0 0 11px;min-height:1.19em}
+body:not(.routed) .filter-note{display:none}
+body.routed .service-grid li:not([hidden]){animation:route-in .24s ease-out both;animation-delay:var(--slot-delay,0ms)}
+.work-layout{display:grid;gap:16px}
+.route-page .case-art{min-height:134px}
+.work-layout #proof{margin:0;padding:0;border:1px solid #363636;background:#181818;border-radius:8px;padding:12px}
+.work-layout #proof .head{margin-bottom:11px}
+.work-layout #proof h3.approach-title{font-size:1.24rem;letter-spacing:-.035em}
+.work-layout .promise-grid{grid-template-columns:1fr;gap:7px}
+.contact-shell .contact{width:100%;margin-top:0}
+.contact-shell .section-intro{margin-bottom:13px}
+.contact-shell .contact-kicker{font-size:1.25rem;letter-spacing:-.025em}
+.contact-shell .contact .sub{margin-top:7px}
+.copy-address{display:none}
+body.routed .copy-address{display:inline-flex;margin-top:7px}
+.copy-status{color:#cdcdcd;font-size:.75rem;line-height:1.3;min-height:1em;margin-top:5px}
+#request-topic{justify-self:start;border:1px solid #555;border-radius:4px;padding:5px 7px;font-size:.74rem;color:#ddd}
+.foot{min-height:51px}
+body.routed .hero .hero-actions .btn:first-child{min-width:127px}
+@media(max-width:699px){
+ body.routed{padding-bottom:calc(59px + env(safe-area-inset-bottom))}
+ body.routed main{min-height:calc(100svh - 175px - env(safe-area-inset-bottom))}
+ body.routed .route-dock{position:fixed;z-index:5;left:0;right:0;bottom:0;display:block;background:#141414f5;border-top:1px solid #4b4b4b;backdrop-filter:blur(12px);padding:3px 8px calc(5px + env(safe-area-inset-bottom))}
+ .route-dock .dock-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:470px;margin:auto}
+ .route-dock a{display:flex;flex-flow:column;justify-content:center;align-items:center;min-height:49px;gap:4px;font-size:.67rem;color:#c7c7c7;border-radius:5px;white-space:nowrap}
+ .route-dock a[aria-current=page]{background:#333;color:#fff;font-weight:800}
+ .route-dock .icon{width:17px;height:17px}
+ body.routed dialog{max-height:calc(100dvh - 22px - env(safe-area-inset-bottom))}
+ .route-page .section-intro{margin-bottom:10px}
+ body.routed .hero-box{overflow:hidden}
+}
+@media(min-width:700px){
+ body.routed .hero-box{min-height:370px}
+ body.routed .hero-copy{padding:32px 0 30px 32px}
+ body.routed .hero .hero-art{aspect-ratio:auto}
+ body.routed .quick{grid-template-columns:1fr auto;align-items:center;padding:12px 14px}
+ .quick h2{font-size:.95rem}
+ .quick-controls a,.filter{padding-inline:13px;font-size:.8rem}
+ body.routed .route-page{padding-top:36px}
+ .route-page .head{margin-bottom:18px}
+ .route-page .case{grid-template-columns:1fr}
+ .route-page .case-art{min-height:165px}
+ .route-page .case-copy{padding:5px 4px 8px}
+ .work-layout{grid-template-columns:1.24fr 1fr;align-items:start}
+ .work-layout #proof{padding:17px}
+}
+@media(min-width:1050px){
+ body.routed .hero-copy{padding:31px 0 31px 43px}
+ body.routed .hero-box{min-height:414px}
+ body.routed .hero-art>.hero-blueprint{width:108%;margin-top:0}
+ .route-page .case-art{min-height:205px}
+}
+@media(prefers-reduced-motion:reduce){.route-view,.service-grid li{animation:none!important}}
+
+@media(max-width:699px){
+ body.routed main{min-height:calc(100svh - 195px - env(safe-area-inset-bottom))}
+ body.routed .quick-controls{display:grid;grid-template-columns:1fr 1.14fr .66fr}
+ .quick-controls a{padding-inline:5px;text-align:center;font-size:.71rem}
+ .quick-controls a .icon{display:none}
+ body.routed .filterbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .filter{min-height:44px;padding-inline:2px;text-align:center;font-size:.69rem}
+ .route-page .poster{height:68px}
+ .route-page .svc-body{padding:8px}
+ .route-page .svc-title{font-size:.94rem}
+ .route-page .svc-desc{font-size:.74rem;margin-bottom:7px}
+}
+
 </style>
 <noscript><style>.js-only{display:none!important}</style></noscript>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9H3zm7 9v-6h4v6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><path d="M4 8h16v12H4zm4 0V5h8v3m-12 5h16m-11 0v2h6v-2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M15 8V6a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2"/></symbol>
 <symbol id="i-brand" viewBox="0 0 24 24"><path d="m2 17 4-4h3l4-4V6l4-3 3 3-3 4h-3l-4 4v3l-4 4zM5 14l5 5m4-14 5 5"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
@@ -189,18 +297,18 @@ dialog[open]::backdrop{animation:veil-ast .2s ease-out both}
 </svg>
 <a href="#main" class="skip btn">К содержанию</a>
 <header class="top"><div class="wrap top-inner flex items-center justify-between gap-3">
-<a class="brand" href="#start" aria-label="AST.CAT, на главную"><span class="brand-mark"><svg class="icon"><use href="#i-brand"/></svg></span><span>AST<b>.CAT</b></span></a>
-<nav class="nav" aria-label="Разделы"><a href="#services">Услуги</a><a href="#proof">Подход</a><a href="#cases">Работы</a><a href="#contacts">Контакты</a></nav>
+<a class="brand" href="#start" data-route aria-label="AST.CAT, на главную"><span class="brand-mark"><svg class="icon"><use href="#i-brand"/></svg></span><span>AST<b>.CAT</b></span></a>
+<nav class="nav" aria-label="Разделы сайта"><a href="#start" data-route data-nav="start"><span>Главная</span></a><a href="#services" data-route data-nav="services"><span>Услуги</span></a><a href="#cases" data-route data-nav="cases"><span>Работы</span></a><a href="#contacts" data-route data-nav="contacts"><span>Контакты</span></a></nav>
 <a class="btn small" data-wa href="https://wa.me/77057009894"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
 </div></header>
 <main id="main">
-<section id="start" class="hero"><div class="wrap">
+<section id="start" class="hero route-view" data-view aria-labelledby="home-title"><div class="wrap">
 <div class="hero-box">
 <div class="hero-copy">
 <span class="eyebrow mono"><span class="dot"></span> AST.CAT / АСТАНА</span>
-<h1>Ремонт<br><span class="accent">машин</span></h1>
+<h1 id="home-title" class="view-title" tabindex="-1">Ремонт<br><span class="accent">машин</span></h1>
 <p>Катализаторы, глушители и гофры. Осмотрим машину и согласуем, что нужно сделать и сколько это будет стоить.</p>
-<div class="hero-actions"><a class="btn" href="#contacts">Записаться на осмотр <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#services">Все услуги</a></div>
+<div class="hero-actions"><a class="btn" href="#contacts" data-route>Записаться на осмотр <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#services" data-route>Все услуги</a></div>
 </div>
 <figure class="hero-art" aria-hidden="true">
 <svg class="hero-blueprint" viewBox="0 0 700 410" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -245,40 +353,50 @@ dialog[open]::backdrop{animation:veil-ast .2s ease-out both}
 <div><svg class="icon"><use href="#i-pin"/></svg><span><strong data-address>Жетиген, 14/3</strong><small data-city>Астана</small></span></div>
 <div><svg class="icon"><use href="#i-clock"/></svg><span><strong data-hours>10:00–18:00</strong><small>Без выходных</small></span></div>
 </div>
-</div></section>
-<section id="services" class="wrap block">
-<div class="head"><div><span class="kicker mono">01 / Услуги</span><h2>Услуги сервиса</h2></div><p class="sub">В каждой карточке короткое видео и этапы работы.</p></div>
+<aside class="quick" aria-labelledby="quick-title"><h2 id="quick-title">Что беспокоит?</h2><div class="quick-controls"><a href="#services?filter=noise" data-route>Шумит выхлоп <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=check" data-route>Горит Check Engine <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#contacts" data-route>Не знаю</a></div></aside></div></section>
+<section id="services" class="wrap route-view route-page" data-view aria-labelledby="services-title">
+<div class="head section-intro"><div><span class="kicker mono">01 / AST.CAT</span><h2 id="services-title" class="view-title" tabindex="-1">Услуги сервиса</h2></div><span class="route-index">06 услуг</span></div>
+<nav class="filterbar" aria-label="Подбор услуг">
+<a class="filter" href="#services" data-filter="all">Все услуги</a>
+<a class="filter" href="#services?filter=noise" data-filter="noise">Шум выхлопа</a>
+<a class="filter" href="#services?filter=check" data-filter="check">Check Engine</a>
+<a class="filter" href="#services?filter=intake" data-filter="intake">Приём деталей</a>
+</nav><p id="filter-note" class="filter-note" role="status">В каждой карточке короткое видео и этапы работы.</p>
 <ul class="service-grid js-only" id="service-grid"></ul>
 <noscript><p class="sub">Работы с катализаторами, установка пламягасителя, настройка ЭБУ, работы с лямбда-зондом, ремонт глушителей и замена гофры, приём катализаторов.</p></noscript>
 </section>
-<section id="proof" class="wrap block">
-<div class="head"><div><span class="kicker mono">02 / Подход</span><h2>Сначала осмотр.<br>Потом решение.</h2></div></div>
+
+<section id="cases" class="wrap route-view route-page" data-view aria-labelledby="cases-title">
+<div class="head section-intro"><div><span class="kicker mono">02 / AST.CAT</span><h2 id="cases-title" class="view-title" tabindex="-1">Из мастерской</h2></div><span class="route-index">Кейсы</span></div><div class="work-layout">
+<article class="case"><div class="case-art" aria-hidden="true"><svg class="diagram" viewBox="0 0 92 50"><use href="#d-flex"/></svg></div><div class="case-copy"><span class="accent mono">Пример из Instagram</span><h3>Renault Duster: замена гофры</h3><p class="sub">Замена гибкого участка выхлопной системы на Renault Duster. Этот и другие примеры есть в профиле мастерской.</p><a class="btn outline small" data-ig href="https://www.instagram.com/ast.cat01/">Работы в Instagram <svg class="icon"><use href="#i-up"/></svg></a></div></article>
+<section id="proof" aria-labelledby="approach-title">
+<div class="head"><div><span class="kicker mono">Наш подход</span><h3 id="approach-title" class="approach-title">Сначала осмотр,<br>потом решение.</h3></div></div>
 <ul class="promise-grid">
 <li class="promise"><svg class="icon"><use href="#i-check"/></svg><div><h3>Проверяем, где проблема</h3><p>Шум, ошибки или запах выхлопа не всегда означают, что деталь нужно менять.</p></div></li>
 <li class="promise"><svg class="icon"><use href="#i-check"/></svg><div><h3>Согласуем работу до начала</h3><p>Подтверждаем подходящий вариант, стоимость и срок после осмотра.</p></div></li>
 <li class="promise"><svg class="icon"><use href="#i-check"/></svg><div><h3>Проверяем после ремонта</h3><p>Смотрим результат перед выдачей машины.</p></div></li>
 </ul>
-</section>
-<section id="cases" class="wrap block">
-<div class="head"><div><span class="kicker mono">03 / Работы</span><h2>Из мастерской</h2></div></div>
-<article class="case"><div class="case-art" aria-hidden="true"><svg class="diagram" viewBox="0 0 92 50"><use href="#d-flex"/></svg></div><div class="case-copy"><span class="accent mono">Пример из Instagram</span><h3>Renault Duster: замена гофры</h3><p class="sub">Замена гибкого участка выхлопной системы на Renault Duster. Этот и другие примеры есть в профиле мастерской.</p><a class="btn outline small" data-ig href="https://www.instagram.com/ast.cat01/">Работы в Instagram <svg class="icon"><use href="#i-up"/></svg></a></div></article>
-</section>
-<section id="contacts" class="wrap contact">
+</section></div></section>
+<section id="contacts" class="wrap route-view route-page contact-shell" data-view aria-labelledby="contacts-title">
+<div class="head section-intro"><div><span class="kicker mono">03 / AST.CAT</span><h2 id="contacts-title" class="view-title" tabindex="-1">Запись в сервис</h2></div><span class="route-index">Астана</span></div>
+<div class="contact">
 <div>
-<span class="kicker mono">04 / Контакты</span><h2>Запись в сервис</h2>
+<h3 class="contact-kicker">Как нас найти</h3>
 <p class="sub">Укажите машину и нужную работу. Форма соберёт сообщение для WhatsApp, которое вы сами сможете отправить.</p>
 <address class="facts"><a class="fact" data-phone href="tel:+77057009894"><svg class="icon"><use href="#i-chat"/></svg><span>+7 705 700 98 94</span></a><a class="fact" data-map href="https://www.google.com/maps/search/?api=1&amp;query=Астана%2C%20Жетиген%2014%2F3"><svg class="icon"><use href="#i-pin"/></svg><span>Астана, Жетиген, 14/3</span><svg class="icon"><use href="#i-up"/></svg></a><span class="fact"><svg class="icon"><use href="#i-clock"/></svg><span data-schedule>Ежедневно, 10:00–18:00</span></span></address>
+<button type="button" class="btn outline small copy-address" id="copy-address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать адрес</button><p class="copy-status" id="copy-status" role="status"></p>
 </div>
-<form class="form js-only" id="request">
+<form class="form js-only" id="request"><p id="request-topic" role="status" hidden></p>
 <div class="form-pair"><label class="field">Имя<input name="customer" maxlength="60" autocomplete="given-name" placeholder="Как к вам обращаться?" required></label><label class="field">Автомобиль<input name="car" maxlength="100" placeholder="Например, Renault Duster" required></label></div>
 <label class="field">Услуга<select name="service" id="selected-service"><option value="">Нужна консультация</option></select></label>
 <label class="field">Комментарий (необязательно)<textarea name="details" rows="2" maxlength="500" placeholder="Что вас беспокоит?"></textarea></label>
 <button class="btn" type="submit"><svg class="icon"><use href="#i-chat"/></svg>Продолжить в WhatsApp</button><p class="note">Сайт не сохраняет данные из формы. Сообщение не отправляется автоматически.</p>
 </form>
 <noscript><a class="btn" href="https://wa.me/77057009894">Написать в WhatsApp</a></noscript>
-</section>
+</div></section>
 </main>
-<footer class="wrap foot"><a class="brand" href="#start">AST<b>.CAT</b></a><span>Автосервис / <span data-city>Астана</span></span><a data-ig href="https://www.instagram.com/ast.cat01/">Instagram ↗</a></footer>
+<footer class="wrap foot"><a class="brand" href="#start" data-route>AST<b>.CAT</b></a><span>Автосервис / <span data-city>Астана</span></span><a data-ig href="https://www.instagram.com/ast.cat01/">Instagram ↗</a></footer>
+<nav class="route-dock" aria-label="Разделы сайта на телефоне"><div class="dock-inner"><a href="#start" data-route data-nav="start"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Главная</span></a><a href="#services" data-route data-nav="services"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Услуги</span></a><a href="#cases" data-route data-nav="cases"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg><span>Работы</span></a><a href="#contacts" data-route data-nav="contacts"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Контакты</span></a></div></nav>
 <dialog id="process" aria-labelledby="process-title">
 <div class="dialog-head"><div><span class="kicker mono" id="media-label">Как мы это делаем</span><h2 id="process-title"></h2></div><button type="button" class="close" id="close-process" aria-label="Закрыть" autofocus><svg class="icon"><use href="#i-close"/></svg></button></div>
 <video class="vid" id="process-video" preload="none" playsinline muted controls hidden aria-label="Видео процесса"></video>
@@ -321,7 +439,7 @@ const grid=$('#service-grid'), select=$('#selected-service'), dialog=$('#process
 const safeMediaUrl=path=>{if(!path)return '';try{const u=new URL(path,document.baseURI);return /^(https?:|file:)$/.test(u.protocol)?u.href:''}catch{return ''}};
 let active=null,lastButton=null, ordering=false;
 SERVICES.forEach((s,i)=>{
-const li=el('li'), card=el('button','svc');card.type='button';card.setAttribute('aria-haspopup','dialog');card.setAttribute('aria-label',s.title+': смотреть процесс');
+const li=el('li'), card=el('button','svc');li.dataset.service=s.id;li.style.setProperty('--slot-delay',(i%3)*36+'ms');card.type='button';card.setAttribute('aria-haspopup','dialog');card.setAttribute('aria-label',s.title+': смотреть процесс');
 const poster=el('span','poster');poster.setAttribute('aria-hidden','true');
 if(safeMediaUrl(s.poster)){const img=el('img','poster-img');img.loading='lazy';img.decoding='async';img.alt='';img.src=safeMediaUrl(s.poster);poster.append(img)}else poster.append(svg('d-'+s.icon,'diagram','0 0 92 50'));
 poster.append(el('span','poster-tag mono','0'+(i+1)+' / AST'));
@@ -348,7 +466,7 @@ video.addEventListener('error',()=>{if(!dialog.open)return;video.hidden=true;fal
 $('#close-process').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()});
 dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();if(ordering)select.focus({preventScroll:true});else lastButton?.focus({preventScroll:true});});
-$('#order').addEventListener('click',()=>{if(!active)return;select.value=active.id;ordering=true;dialog.close();$('#contacts').scrollIntoView({block:'start'});});
+$('#order').addEventListener('click',()=>{if(!active)return;select.value=active.id;ordering=true;dialog.close();goRoute('#contacts',{focus:false});});
 $('#request').addEventListener('submit', e=>{
 e.preventDefault();const f=new FormData(e.currentTarget);
 const customer=String(f.get('customer')).trim(),car=String(f.get('car')).trim(),details=String(f.get('details')).trim();
@@ -356,10 +474,88 @@ if(!customer||!car){const field=e.currentTarget.elements[!customer?'customer':'c
 const s=SERVICES.find(x=>x.id===f.get('service'));
 const message=['Здравствуйте, '+COMPANY.name+'! Хочу записаться.','Имя: '+customer,'Автомобиль: '+car,'Услуга: '+(s?.title||'Нужна консультация'),details?'Комментарий: '+details:''].filter(Boolean).join('\n');location.assign(wa+'?text='+encodeURIComponent(message));
 });
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-const io=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');io.unobserve(entry.target)}},{threshold:.07});
-document.querySelectorAll('#services .head,#service-grid li,#proof .head,#proof .promise,#cases .head,#cases .case,#contacts').forEach((section,i)=>{if(section.getBoundingClientRect().top>innerHeight){section.style.setProperty('--reveal-delay',(i%3)*45+'ms');section.classList.add('reveal-ready','reveal-pending');io.observe(section)}});
+
+// Route links keep browser back/forward, deep links, and ordinary anchor fallback.
+const routerViews=new Map(Array.from(document.querySelectorAll('[data-view]'),el=>[el.id,el]));
+const filters={
+ all:{text:'В каждой карточке короткое видео и этапы работы.'},
+ noise:{ids:['flex','flame'],text:'Если выхлоп стал громче, начните с осмотра глушителя, гофры и соединений.'},
+ check:{ids:['ecu','sensor','cat'],text:'Если загорелся Check Engine, начните с диагностики. По одному индикатору причину не определить.'},
+ intake:{ids:['intake'],text:'Уже сняли катализатор? Здесь можно узнать, как проходит его оценка.'}
+};
+let shownRoute='';
+function parseRoute(){
+ const [raw,query='']=location.hash.slice(1).split('?');
+ const id=raw==='proof'?'cases':routerViews.has(raw)?raw:'start';
+ return {id,params:new URLSearchParams(query)};
 }
+function refreshFilter(params){
+ const name=params.get('filter');
+ const key=Object.prototype.hasOwnProperty.call(filters,name)?name:'all';
+ const spec=filters[key];
+ for(const li of grid.children){
+  li.hidden=!!spec.ids&&!spec.ids.includes(li.dataset.service);
+ }
+ $('#filter-note').textContent=spec.text;
+ for(const a of document.querySelectorAll('[data-filter]')){
+  if(a.dataset.filter===key)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+ }
+}
+function renderRoute(focus=false,forceTop=false){
+ const {id,params}=parseRoute();
+ const changed=shownRoute!==id;
+ if(changed){
+  shownRoute=id;
+  for(const [key,view] of routerViews)view.hidden=key!==id;
+  for(const link of document.querySelectorAll('[data-nav]')){
+   if(link.dataset.nav===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  }
+ }
+ if(id==='services')refreshFilter(params);
+ if(id==='contacts'){
+  const note=$('#request-topic'), service=SERVICES.find(s=>s.id===select.value);
+  note.hidden=!service;
+  note.textContent=service?'Выбрано: '+service.title:'';
+ }
+ if(changed||forceTop)window.scrollTo({top:0,behavior:'instant'});
+ if(focus&&changed)routerViews.get(id).querySelector('.view-title')?.focus({preventScroll:true});
+}
+function goRoute(hash,{focus=true}={}){
+ if(hash!==location.hash)history.pushState(null,'',hash);
+ renderRoute(focus,true);
+}
+document.addEventListener('click',event=>{
+ const a=event.target.closest('a[data-route],a[data-filter]');
+ if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const hash=a.getAttribute('href');
+ if(!hash?.startsWith('#'))return;
+ event.preventDefault();goRoute(hash,{focus:!a.hasAttribute('data-filter')});
+});
+window.addEventListener('popstate',()=>renderRoute(true));
+window.addEventListener('hashchange',()=>renderRoute(true));
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+select.addEventListener('change',()=>{if(shownRoute==='contacts')renderRoute()});
+const copy=$('#copy-address');
+copy.addEventListener('click',async()=>{
+ const value=COMPANY.city+', '+COMPANY.address;
+ const status=$('#copy-status');
+ let copied=false;
+ if(navigator.clipboard?.writeText){
+  try{await navigator.clipboard.writeText(value);copied=true}catch{}
+ }
+ if(!copied){
+  const field=document.createElement('textarea');
+  field.value=value;field.readOnly=true;field.style.cssText='position:fixed;opacity:0;pointer-events:none';
+  document.body.append(field);field.select();
+  try{copied=document.execCommand('copy')}catch{}
+  field.remove();copy.focus({preventScroll:true});
+ }
+ status.textContent=copied?'Адрес скопирован':value;
+});
+document.body.classList.add('routed');
+renderRoute();
+
+
 </script>
 </body>
 </html>
