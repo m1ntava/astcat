@@ -471,13 +471,13 @@ dialog{border-radius:11px;border-color:#626262;background:#1c1c1c}
 <div><svg class="icon"><use href="#i-pin"/></svg><span><strong data-address>Жетиген, 14/3</strong><small data-city>Астана</small></span></div>
 <div><svg class="icon"><use href="#i-clock"/></svg><span><strong data-hours>10:00–18:00</strong><small>Без выходных</small></span></div>
 </div>
-<aside class="quick" aria-labelledby="quick-title"><h2 id="quick-title">Что беспокоит?</h2><div class="quick-controls"><a href="#services?filter=noise" data-route>Шумит выхлоп <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=check" data-route>Горит Check Engine <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=power" data-route>Пропала тяга</a></div></aside></div></section>
+<aside class="quick" aria-labelledby="quick-title"><h2 id="quick-title">Что беспокоит?</h2><div class="quick-controls"><a href="#services?filter=noise" data-route>Шумит выхлоп <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=check" data-route>Горит значок двигателя <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=power" data-route>Пропала тяга</a></div></aside></div></section>
 <section id="services" class="wrap route-view route-page" data-view aria-labelledby="services-title">
 <div class="head section-intro"><div><span class="kicker mono">01 / AST.CAT</span><h2 id="services-title" class="view-title" tabindex="-1">Услуги сервиса</h2></div><span class="route-index">04 услуги</span></div>
 <nav class="filterbar" aria-label="Подбор услуг">
 <a class="filter" href="#services" data-filter="all">Все услуги</a>
 <a class="filter" href="#services?filter=noise" data-filter="noise">Шум выхлопа</a>
-<a class="filter" href="#services?filter=check" data-filter="check">Check Engine</a>
+<a class="filter" href="#services?filter=check" data-filter="check">Значок двигателя</a>
 <a class="filter" href="#services?filter=power" data-filter="power">Пропала тяга</a>
 </nav><p id="filter-note" class="filter-note" role="status">В каждой карточке короткое видео и этапы работы.</p>
 <ul class="service-grid js-only" id="service-grid"></ul>
@@ -660,7 +660,7 @@ const routerViews=new Map(Array.from(document.querySelectorAll('[data-view]'),el
 const filters={
  all:{text:'В каждой карточке короткое видео и этапы работы.'},
  noise:{ids:['flame'],text:'Если выхлоп стал громче, начните с осмотра. Один только шум не говорит, какую деталь нужно менять.'},
- check:{ids:['ecu','sensor','cat'],text:'Если загорелся Check Engine, начните с диагностики. По одному индикатору причину не определить.'},
+ check:{ids:['ecu','sensor','cat'],text:'Если загорелся значок двигателя, начните с диагностики. По одному индикатору причину не определить.'},
  power:{ids:['cat'],text:'Причины потери тяги бывают разными. Диагностика покажет, связана ли проблема с выхлопом.'}
 };
 let shownRoute='';
