@@ -274,6 +274,111 @@ body.routed .hero .hero-actions .btn:first-child{min-width:127px}
 
 @media(min-width:700px){.route-page .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:699px){body.routed .quick-controls{grid-template-columns:1fr 1.12fr .91fr}}
+
+
+/* Studio system: restrained motion, monochrome contrast, and usable controls. */
+:root{--bg:#0c0c0c;--panel:#151515;--line:#353535;--muted:#bdbdbd;--paper:#efefef}
+.wrap{width:min(100% - 36px,1180px)}
+.top{background:#0f0f0ff2}.top .nav a{letter-spacing:.005em}
+body.routed .hero{padding-top:16px}
+body.routed .hero-box{border-radius:13px;border-color:#393939;background:radial-gradient(ellipse at 70% 8%,#272727 0%,#171717 42%,#121212 75%)}
+body.routed .hero-copy{z-index:2;padding:18px 16px 9px}
+.hero .eyebrow{font-size:.63rem;letter-spacing:.15em}
+body.routed .hero h1{font-size:clamp(2.43rem,10.2vw,5.75rem);line-height:.92;letter-spacing:-.068em;margin:11px 0 11px}
+body.routed .hero h1 .accent{color:#b7b7b7}
+.hero p{max-width:33ch;color:#c8c8c8;line-height:1.44}
+.hero-actions{gap:7px;margin-top:13px}
+.hero-actions .btn{min-height:44px}
+body.routed .hero .hero-art{min-height:0;height:auto;aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:center;width:100%;margin:0;isolation:isolate;padding:0 12px 11px;overflow:visible}
+.hero-art::after{display:none}
+.diagram-stage{width:100%;position:relative;isolation:isolate;overflow:hidden;border:1px solid #373737;border-radius:8px;background:radial-gradient(ellipse at 54% 49%,#2c2c2c,#181818 65%,#141414 100%);aspect-ratio:2.15;display:grid;place-items:center}
+.diagram-stage>.hero-blueprint{position:absolute;inset:0;color:#ddd;width:100%;height:100%;margin:0;display:block}
+.diagram-id{position:absolute;top:7px;left:8px;z-index:1;font-size:.58rem;letter-spacing:.11em;color:#d5d5d5;pointer-events:none}
+.diagram-index{position:absolute;right:8px;top:7px;z-index:1;font-size:.57rem;letter-spacing:.08em;color:#c4c4c4;pointer-events:none}
+.diagram-console{display:none}
+body.routed .diagram-console{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-top:6px}
+.diagram-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.diagram-options button{appearance:none;border:1px solid #414141;border-radius:5px;background:#181818;color:#cfcfcf;min-height:44px;padding:5px 4px;font-size:.74rem;font-weight:700;line-height:1.13;white-space:nowrap}
+.diagram-options button:hover{border-color:#969696}
+.diagram-options button[aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:#131313}
+.diagram-options button span{font:700 .63rem/1 ui-monospace,monospace;margin-right:3px;opacity:.84}
+.diagram-caption{display:flex;align-items:center;padding:1px 2px;color:#bebebe;font-size:.70rem;line-height:1.35;min-height:2.03em}
+.diagram-caption.switched{animation:diagram-caption-in .2s ease-out both}
+.bp-highlight{opacity:.23;transition:opacity .24s ease;transform-box:fill-box;transform-origin:center}
+.diagram-stage[data-point=in] .bp-in,.diagram-stage[data-point=body] .bp-body,.diagram-stage[data-point=out] .bp-out{opacity:1}
+.diagram-stage.signal .bp-run{animation:signal-ast 1.6s cubic-bezier(.2,.65,.35,1) both}
+.diagram-stage.signal .bp-highlight{animation:bp-focus .52s ease-out both}
+@keyframes diagram-caption-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bp-focus{0%,100%{transform:scale(1)}45%{transform:scale(1.24)}}
+body.routed .hero-bar{margin-top:7px;border-color:#363636}
+.hero-bar div{padding:9px 11px}
+body.routed .quick{border-color:#353535;padding:8px 10px;margin-top:7px}
+.quick h2{color:#efefef;font-size:.85rem}
+body.routed .quick-controls a{background:#202020;border-color:#454545}
+.quick-controls a:hover{background:#292929;border-color:#8a8a8a}
+.route-page .section-intro{padding-bottom:11px}
+.route-page .head h2{letter-spacing:-.052em}
+.route-index{color:#bcbcbc}
+.svc{background:#181818;border-color:#383838;border-radius:9px}
+.svc:hover{border-color:#aaa;background:#202020}
+.route-page .poster{background:radial-gradient(ellipse at 66% 34%,#3e3e3e,#232323 60%,#191919 100%)}
+.poster .play{color:#101010;background:#e1e1e1;transition:transform .22s ease,background-color .22s ease}
+.svc:hover .play,.svc:focus-visible .play{background:#fff;transform:scale(1.08)}
+.svc:active .play{transform:scale(.95)}
+.svc-title{letter-spacing:-.025em}
+.svc-body .micro{display:inline-flex;align-self:flex-start;border-bottom:1px solid #6b6b6b;padding-bottom:2px}
+.svc-desc{color:#c3c3c3}
+dialog{border-radius:11px;border-color:#626262;background:#1c1c1c}
+.steps{counter-reset:step}.steps li{counter-increment:step}
+.steps li::before{content:"0" counter(step);display:grid;place-items:center;border:1px solid #565656;border-radius:4px;min-width:28px;height:24px;background:#232323;color:#f0f0f0}
+.work-layout #proof .promise{position:relative}
+.work-layout #proof .promise .icon{padding:3px;border-radius:4px;border:1px solid #606060;width:23px;height:23px}
+@media(max-width:699px){
+ .route-dock .dock-inner{position:relative;isolation:isolate}
+ .route-dock .dock-inner::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:calc((100% - 12px)/4);border-radius:5px;background:#343434;transform:translateX(var(--dock-shift,0px));transition:transform .26s cubic-bezier(.2,.7,.3,1)}
+ body[data-active-view=services]{--dock-shift:calc(100% + 4px)}
+ body[data-active-view=cases]{--dock-shift:calc(200% + 8px)}
+ body[data-active-view=contacts]{--dock-shift:calc(300% + 12px)}
+ .route-dock a[aria-current=page]{background:transparent;color:#fff}
+ .hero-actions .btn{padding-inline:9px}
+ body.routed .hero h1 br{display:none}
+ body.routed .hero h1 .accent{display:block}
+ .hero .hero-actions .btn{font-size:.74rem}
+ body.routed .hero .hero-art{padding-inline:11px}
+}
+@media(min-width:700px){
+ body.routed .hero-box{grid-template-columns:.82fr 1.18fr;min-height:425px}
+ body.routed .hero-copy{padding:25px 0 25px 29px;align-self:center}
+ body.routed .hero h1{font-size:clamp(3.15rem,7.25vw,5.85rem)}
+ .hero .eyebrow{font-size:.71rem}
+ .hero p{max-width:32ch}
+ .hero-actions{margin-top:19px}
+ body.routed .hero .hero-art{padding:18px 16px 18px 19px;height:100%;align-self:center}
+ .diagram-stage{aspect-ratio:1.98}
+ .diagram-id,.diagram-index{top:10px;font-size:.64rem}
+ .diagram-id{left:11px}.diagram-index{right:11px}
+ .diagram-caption{font-size:.77rem;min-height:24px}
+ .diagram-options button{text-align:center;font-size:.78rem}
+ .route-page .svc-body{padding:13px 14px}
+}
+@media(min-width:1050px){
+ body.routed .hero-box{min-height:467px}
+ body.routed .hero-copy{padding:31px 0 31px 36px}
+ body.routed .hero .hero-art{padding:22px 22px 22px 14px}
+ .diagram-stage{aspect-ratio:2.10}
+ #services .svc{grid-template-columns:156px minmax(0,1fr);min-height:147px}
+ #services .poster .diagram{transform:translate(8px,-7px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .route-dock .dock-inner::before,.bp-highlight{transition:none!important}
+ .diagram-stage.signal .bp-run,.diagram-stage.signal .bp-highlight,.diagram-caption.switched{animation:none!important}
+}
+
+
+.hero .diagram-caption{max-width:none;font-size:.72rem;line-height:1.35}
+.foot>a[data-ig]{display:inline-flex;align-items:center;gap:4px}
+.foot>a[data-ig] .icon{width:.72rem;height:.72rem}
+@media(min-width:700px){.hero .diagram-caption{font-size:.79rem}}
 </style>
 <noscript><style>.js-only{display:none!important}</style></noscript>
 </head>
@@ -312,8 +417,10 @@ body.routed .hero .hero-actions .btn:first-child{min-width:127px}
 <p>Катализаторы, пламягасители, прошивка под Евро-2 и проставки на лямбда-зонд. Осмотрим машину и согласуем стоимость.</p>
 <div class="hero-actions"><a class="btn" href="#contacts" data-route>Записаться на осмотр <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#services" data-route>Все услуги</a></div>
 </div>
-<figure class="hero-art" aria-hidden="true">
-<svg class="hero-blueprint" viewBox="0 0 700 410" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<figure class="hero-art" aria-label="Интерактивная схема выхлопа">
+<div class="diagram-stage" id="diagram-stage" data-point="body">
+<span class="diagram-id mono" aria-hidden="true">AST.CAT / СХЕМА</span><span class="diagram-index mono" id="diagram-index" aria-hidden="true">02 / 03</span>
+<svg class="hero-blueprint" viewBox="0 0 700 410" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <pattern id="bp-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#777" stroke-opacity=".23"/></pattern>
  <pattern id="bp-weave" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 4 4-2m-2 12L12 0M6 14l8-8M-2 6l8 8M2 0l12 12M6-4l8 8" stroke="#b8b8b8" stroke-opacity=".18" stroke-width=".7"/></pattern>
@@ -327,7 +434,7 @@ body.routed .hero .hero-actions .btn:first-child{min-width:127px}
 <g mask="url(#bp-gridmask)"><path d="M32 0h668v410H32z" fill="url(#bp-grid)"/>
 <g stroke="#6a6a6a" fill="none"><circle cx="385" cy="205" r="159"/><circle cx="385" cy="205" r="122" stroke-dasharray="2 9"/><path d="M385 26v356M105 205h530" stroke-dasharray="4 9"/></g></g>
 <g fill="none" stroke="#858585" stroke-opacity=".65"><path d="M99 110V65h83m397 0h64v45M99 300v43h83m397 0h64v-43"/><path d="M112 273h68l61-53m174 5 72-93h102m-112 104 64 69h59" stroke-dasharray="3 4"/><circle cx="241" cy="220" r="3"/><circle cx="415" cy="225" r="3"/><circle cx="477" cy="236" r="3"/></g>
-<g fill="#bcbcbc" font-family="monospace" font-size="10" letter-spacing="1.4"><text x="112" y="89">AST / TECH SERIES</text><text x="488" y="124">02 / КОРПУС</text><text x="551" y="323">03 / ВЫХОД</text><text x="113" y="290">01 / ВХОД</text></g>
+
 <g class="bp-float">
 <g transform="rotate(-13 377 205)">
 <ellipse cx="390" cy="272" rx="238" ry="18" fill="#050505" opacity=".57"/>
@@ -346,9 +453,18 @@ body.routed .hero .hero-actions .btn:first-child{min-width:127px}
 <text x="377" y="207" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="4" fill="#ddd">AST.CAT</text>
 </g></g>
 <path d="M108 360h524" stroke="#707070" stroke-opacity=".42" stroke-dasharray="3 7"/>
+<g fill="none" stroke="#e6e6e6" stroke-width="1.6" pointer-events="none"><g class="bp-highlight bp-in"><path d="M143 254 115 298" stroke-dasharray="3 5"/><circle cx="143" cy="254" r="12"/><circle cx="143" cy="254" r="3" fill="#eee" stroke="none"/><circle cx="115" cy="298" r="17" fill="#242424"/><text x="115" y="302" text-anchor="middle" fill="#eee" stroke="none" font-family="monospace" font-size="12" font-weight="bold">01</text></g><g class="bp-highlight bp-body"><path d="M381 205 397 128" stroke-dasharray="3 5"/><circle cx="381" cy="205" r="12"/><circle cx="381" cy="205" r="3" fill="#eee" stroke="none"/><circle cx="397" cy="128" r="17" fill="#242424"/><text x="397" y="132" text-anchor="middle" fill="#eee" stroke="none" font-family="monospace" font-size="12" font-weight="bold">02</text></g><g class="bp-highlight bp-out"><path d="M616 150 652 207" stroke-dasharray="3 5"/><circle cx="616" cy="150" r="12"/><circle cx="616" cy="150" r="3" fill="#eee" stroke="none"/><circle cx="652" cy="207" r="17" fill="#242424"/><text x="652" y="211" text-anchor="middle" fill="#eee" stroke="none" font-family="monospace" font-size="12" font-weight="bold">03</text></g></g>
 </svg>
 
-<figcaption class="art-index mono">01 / схема выхлопа</figcaption>
+</div>
+<figcaption class="diagram-console">
+<div class="diagram-options" role="group" aria-label="Части схемы выхлопа">
+<button type="button" data-point="in" aria-pressed="false" aria-controls="diagram-caption"><span aria-hidden="true">01</span> Вход</button>
+<button type="button" data-point="body" aria-pressed="true" aria-controls="diagram-caption"><span aria-hidden="true">02</span> Корпус</button>
+<button type="button" data-point="out" aria-pressed="false" aria-controls="diagram-caption"><span aria-hidden="true">03</span> Выход</button>
+</div>
+<p id="diagram-caption" class="diagram-caption" aria-live="polite">Корпус: центральная часть детали выхлопа. Схема условная.</p>
+</figcaption>
 </figure>
 </div>
 <div class="hero-bar">
@@ -397,7 +513,7 @@ body.routed .hero .hero-actions .btn:first-child{min-width:127px}
 <noscript><a class="btn" href="https://wa.me/77057009894">Написать в WhatsApp</a></noscript>
 </div></section>
 </main>
-<footer class="wrap foot"><a class="brand" href="#start" data-route>AST<b>.CAT</b></a><span>Автосервис / <span data-city>Астана</span></span><a data-ig href="https://www.instagram.com/ast.cat01/">Instagram ↗</a></footer>
+<footer class="wrap foot"><a class="brand" href="#start" data-route><span>AST<b>.CAT</b></span></a><span>Автосервис / <span data-city>Астана</span></span><a data-ig href="https://www.instagram.com/ast.cat01/">Instagram <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
 <nav class="route-dock" aria-label="Разделы сайта на телефоне"><div class="dock-inner"><a href="#start" data-route data-nav="start"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Главная</span></a><a href="#services" data-route data-nav="services"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Услуги</span></a><a href="#cases" data-route data-nav="cases"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg><span>Работы</span></a><a href="#contacts" data-route data-nav="contacts"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Контакты</span></a></div></nav>
 <dialog id="process" aria-labelledby="process-title">
 <div class="dialog-head"><div><span class="kicker mono" id="media-label">Как мы это делаем</span><h2 id="process-title"></h2></div><button type="button" class="close" id="close-process" aria-label="Закрыть" autofocus><svg class="icon"><use href="#i-close"/></svg></button></div>
@@ -570,6 +686,7 @@ function renderRoute(focus=false,forceTop=false){
  const changed=shownRoute!==id;
  if(changed){
   shownRoute=id;
+  document.body.dataset.activeView=id;
   for(const [key,view] of routerViews)view.hidden=key!==id;
   for(const link of document.querySelectorAll('[data-nav]')){
    if(link.dataset.nav===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
@@ -615,6 +732,30 @@ copy.addEventListener('click',async()=>{
   field.remove();copy.focus({preventScroll:true});
  }
  status.textContent=copied?'Адрес скопирован':value;
+});
+const diagram=$('#diagram-stage'), diagramIndex=$('#diagram-index'), diagramCaption=$('#diagram-caption');
+const diagramPoints={
+ in:{id:'01',text:'Вход: соединение, через которое газы поступают в деталь.'},
+ body:{id:'02',text:'Корпус: центральная часть детали выхлопа. Схема условная.'},
+ out:{id:'03',text:'Выход: соединение со следующей частью выхлопной трубы.'}
+};
+const diagramButtons=Array.from(document.querySelectorAll('.diagram-options [data-point]'));
+let diagramFrame=0;
+for(const button of diagramButtons)button.addEventListener('click',()=>{
+ const key=button.dataset.point, p=diagramPoints[key];
+ if(!p||diagram.dataset.point===key)return;
+ diagram.dataset.point=key;
+ diagramIndex.textContent=p.id+' / 03';
+ diagramCaption.textContent=p.text;
+ for(const item of diagramButtons)item.setAttribute('aria-pressed',String(item===button));
+ diagram.classList.remove('signal');
+ diagramCaption.classList.remove('switched');
+ cancelAnimationFrame(diagramFrame);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  diagramFrame=requestAnimationFrame(()=>{diagramFrame=requestAnimationFrame(()=>{
+   diagram.classList.add('signal');diagramCaption.classList.add('switched');
+  })});
+ }
 });
 document.body.classList.add('routed');
 renderRoute();
