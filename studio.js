@@ -34,26 +34,21 @@ function handleOldLink(){
 window.addEventListener('hashchange',handleOldLink);handleOldLink();
 
 const dialog=$('#process'), video=$('#process-video'), videoNote=$('#video-note');
-let activeService='',playerNonce=0,trigger=null,afterOrder=false;
-for(const b of document.querySelectorAll('[data-preview]'))b.addEventListener('click',async()=>{
+let activeService='',trigger=null,afterOrder=false;
+for(const b of document.querySelectorAll('[data-preview]'))b.addEventListener('click',()=>{
  const id=b.dataset.preview,s=window.AST_SERVICES?.[id];
  if(!s||!dialog.showModal)return;
  trigger=b;activeService=id;afterOrder=false;
  $('#process-title').textContent=s.title;
  $('#process-steps').replaceChildren(...s.steps.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
- videoNote.textContent='Графический ролик, не съёмка из мастерской.';
- video.hidden=true;dialog.showModal();
- const token=++playerNonce;
- try{
-  const src=await import('/demos/'+id+'.js');
-  if(token===playerNonce&&dialog.open){video.src=src.default;video.hidden=false;}
- }catch{
-  if(token===playerNonce&&dialog.open)videoNote.textContent='Видео не загрузилось. Этапы можно прочитать ниже.';
- }
+ videoNote.textContent='Анимированная иллюстрация этапов, не съёмка из мастерской.';
+ video.poster='/media/'+id+'.webp';video.src='/media/'+id+'.mp4';
+ video.hidden=false;dialog.showModal();
+ if(!reduce.matches)video.play().catch(()=>{});
 });
 $('#close-process').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener('close',()=>{playerNonce++;video.pause();video.removeAttribute('src');video.load();video.hidden=true;if(afterOrder)serviceSelect.focus({preventScroll:true});else trigger?.focus({preventScroll:true})});
+dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();video.hidden=true;if(afterOrder)serviceSelect.focus({preventScroll:true});else trigger?.focus({preventScroll:true})});
 video.addEventListener('error',()=>{if(dialog.open){video.hidden=true;videoNote.textContent='Видео не загрузилось. Этапы можно прочитать ниже.'}});
 $('#order').addEventListener('click',()=>{serviceSelect.value=activeService;afterOrder=true;dialog.close();if(location.hash!=='#contacts')history.pushState(null,'','#contacts');$('#contacts').scrollIntoView()});
 form.addEventListener('submit',e=>{
