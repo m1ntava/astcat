@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AST.CAT | Ремонт машин в Астане</title>
+<title>AST.CAT | Ремонт машин и катализаторы в Астане</title>
 <meta name="description" content="AST.CAT: работы с катализаторами и ремонт выхлопной системы в Астане. Жетиген, 14/3. Каждый день с 10:00 до 18:00.">
 <meta name="theme-color" content="#101010">
-<meta property="og:title" content="AST.CAT | Ремонт машин в Астане">
+<meta property="og:title" content="AST.CAT | Ремонт машин и катализаторы в Астане">
 <meta property="og:description" content="Услуги, примеры работ и запись в WhatsApp. Астана, Жетиген, 14/3.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23eeeeee'/%3E%3Cpath d='M15 43 27 20h10l12 23h-8l-2-5H25l-2 5Zm13-11h8l-4-8Z' fill='%23141514'/%3E%3C/svg%3E">
@@ -379,8 +379,83 @@ dialog{border-radius:11px;border-color:#626262;background:#1c1c1c}
 .foot>a[data-ig]{display:inline-flex;align-items:center;gap:4px}
 .foot>a[data-ig] .icon{width:.72rem;height:.72rem}
 @media(min-width:700px){.hero .diagram-caption{font-size:.79rem}}
+
+
+/* AST.CAT: graphite for the workshop, brushed silver for the information. */
+:root{--bg:#151515;--paper:#efefed;--line:#393939;--muted:#c1c1be}
+.top{border-color:#444;background:#121212f2}
+body.routed .hero-box{background:radial-gradient(ellipse at 76% 25%,#373737,#222 47%,#181818 79%);border-color:#505050;border-radius:16px}
+body.routed .hero-copy{padding-top:22px}
+.hero .eyebrow{color:#dededb;font-weight:850}
+.hero .hero-copy h1{letter-spacing:-.064em}
+.hero .hero-copy p{max-width:37ch}
+.hero .hero-copy .specialty{margin:-3px 0 7px;font-size:.81rem;color:#f0f0ec;font-weight:800;letter-spacing:.015em}
+.hero .diagram-stage{border-color:#555}
+.hero .diagram-options button{border-color:#535353}
+body.routed .hero-bar{background:#242424;border-color:#464646}
+.local-switch{display:grid;gap:7px;margin-top:8px}
+.local-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border:1px solid #474747;background:#232323;padding:11px 12px;border-radius:8px;min-height:65px;transition:transform .18s,border-color .18s}
+.local-card:hover{border-color:#a0a09b;transform:translateY(-2px)}
+.local-card .l-title{display:block;font-weight:850;font-size:.91rem;color:#efefed}
+.local-card .l-meta{display:block;color:#c1c1be;margin-top:4px;font-size:.74rem}
+.local-card .icon{color:#ededeb;width:17px;height:17px}
+.local-card.primary{color:#151515;background:#e6e6e2;border-color:#e6e6e2}.local-card.primary .l-title,.local-card.primary .icon{color:#161616}.local-card.primary .l-meta{color:#464646}
+body.routed .quick{margin-top:8px}
+.section-intro .route-index{color:#e4e4e0;border:1px solid #545454;border-radius:4px;padding:4px 7px}
+#services .service-grid li{isolation:isolate;overflow:hidden;border-radius:10px;background:#eaeae6;color:#1b1b1a;border:1px solid #eaeae6}
+#services .svc{height:auto;min-height:0;border-radius:0;border:0;background:transparent;color:inherit}
+#services .svc:hover,#services .svc:active{background:#f6f6f3;transform:none}
+#services .svc:focus-visible{outline-offset:-3px;outline-color:#666}
+#services .svc-desc{color:#484846}
+#services .svc-title{font-size:1.02rem}
+#services .micro{color:#202020;border-color:#82827f}
+#services .poster{border-color:#626262;color:#eee}
+#services .svc-page{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #c8c8c4;padding:7px 9px;min-height:44px;font-size:.72rem;font-weight:800;color:#292928;transition:background-color .18s}
+#services .svc-page:hover,#services .svc-page:focus-visible{background:#d9d9d5}
+#services .svc-page:focus-visible{outline-color:#414141;outline-offset:-3px}
+#services .svc-page .icon{width:.88rem;height:.88rem;transition:transform .18s}
+#services .svc-page:hover .icon{transform:translateX(3px)}
+#services .service-grid:not([hidden]) li{display:flex;flex-direction:column}
+#services .service-grid li .svc{flex:1}
+#cases .case,#cases #proof{background:#242424;border-color:#4b4b4b}
+#cases .case-copy{gap:8px}
+.work-extras{display:grid;gap:11px;margin-top:15px}
+.work-extras .case{padding:13px}
+.review-link{display:inline-flex;align-items:center;gap:8px;color:#f0f0ed;border-bottom:1px solid #8d8d89;font-weight:800;font-size:.88rem;justify-self:start;min-height:42px}
+.faq-card{border:1px solid #4b4b4b;border-radius:9px;background:#1d1d1d;padding:11px}
+.faq-card h3{font-size:1rem;margin:3px 0 8px}
+.faq-card details{border-top:1px solid #484848}
+.faq-card summary{padding:9px 22px 9px 0;min-height:44px;cursor:pointer;color:#ececea;font-size:.83rem;font-weight:750}
+.faq-card details p{color:#c3c3c0;font-size:.79rem;line-height:1.45;padding:0 0 11px}
+.contact-shell .contact{background:#252525}
+.contact .field input,.contact .field select,.contact .field textarea{border-color:#686868}
+@media(min-width:700px){
+ .local-switch{grid-template-columns:1fr 1fr;gap:9px}
+ .local-card{padding:12px 15px}
+ .hero .hero-copy .specialty{font-size:.95rem}
+ body.routed .hero-box{min-height:403px}
+ .work-extras{grid-template-columns:.9fr 1.1fr}
+ #services .svc-title{font-size:1.17rem}
+ #services .svc-page{padding-inline:14px}
+}
+@media(min-width:1050px){
+ #services .svc{grid-template-columns:142px minmax(0,1fr);min-height:127px}
+ body.routed .hero-box{min-height:433px}
+}
+@media(max-width:699px){
+ #services .svc-title{font-size:.95rem}
+ #services .poster{height:62px}
+ #services .svc-page{font-size:.69rem}
+ .local-switch{grid-template-columns:1.1fr 1fr;gap:6px}
+ .local-card{padding:9px;min-height:62px}
+ .local-card .l-title{font-size:.77rem}.local-card .l-meta{font-size:.66rem}
+}
+
+
 </style>
 <noscript><style>.js-only{display:none!important}</style></noscript>
+<link rel="canonical" href="https://astcat.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"AST.CAT","url":"https://astcat.vercel.app/","telephone":"+77057009894","address":{"@type":"PostalAddress","streetAddress":"Жетиген, 14/3","addressLocality":"Астана","addressCountry":"KZ"},"sameAs":["https://www.instagram.com/ast.cat01/","https://2gis.kz/astana/firm/70000001063376896"]}</script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
@@ -414,8 +489,8 @@ dialog{border-radius:11px;border-color:#626262;background:#1c1c1c}
 <div class="hero-copy">
 <span class="eyebrow mono"><span class="dot"></span> AST.CAT / АСТАНА</span>
 <h1 id="home-title" class="view-title" tabindex="-1">Ремонт<br><span class="accent">машин</span></h1>
-<p>Катализаторы, пламягасители, прошивка под Евро-2 и проставки на лямбда-зонд. Осмотрим машину и согласуем стоимость.</p>
-<div class="hero-actions"><a class="btn" href="#contacts" data-route>Записаться на осмотр <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#services" data-route>Все услуги</a></div>
+<div class="specialty">Выхлопные системы · Астана</div><p>Осмотрим выхлоп, объясним, что нашли, и согласуем стоимость до начала работ.</p>
+<div class="hero-actions"><a class="btn" href="#contacts" data-route>Узнать стоимость <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#services" data-route>Все услуги</a></div>
 </div>
 <figure class="hero-art" aria-label="Интерактивная схема выхлопа">
 <div class="diagram-stage" id="diagram-stage" data-point="body">
@@ -471,7 +546,7 @@ dialog{border-radius:11px;border-color:#626262;background:#1c1c1c}
 <div><svg class="icon"><use href="#i-pin"/></svg><span><strong data-address>Жетиген, 14/3</strong><small data-city>Астана</small></span></div>
 <div><svg class="icon"><use href="#i-clock"/></svg><span><strong data-hours>10:00–18:00</strong><small>Без выходных</small></span></div>
 </div>
-<aside class="quick" aria-labelledby="quick-title"><h2 id="quick-title">Что беспокоит?</h2><div class="quick-controls"><a href="#services?filter=noise" data-route>Шумит выхлоп <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=check" data-route>Горит значок двигателя <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=power" data-route>Пропала тяга</a></div></aside></div></section>
+<div class="local-switch" aria-label="Быстрые ссылки"><a class="local-card primary" href="/priem-katalizatorov.html"><span><span class="l-title">Приём катализаторов</span><span class="l-meta">Как узнать стоимость детали</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="local-card" href="https://2gis.kz/astana/firm/70000001063376896"><span><span class="l-title">Мы в 2ГИС</span><span class="l-meta">Отзывы и как проехать</span></span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div><aside class="quick" aria-labelledby="quick-title"><h2 id="quick-title">Что беспокоит?</h2><div class="quick-controls"><a href="#services?filter=noise" data-route>Шумит выхлоп <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=check" data-route>Горит значок двигателя <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#services?filter=power" data-route>Пропала тяга</a></div></aside></div></section>
 <section id="services" class="wrap route-view route-page" data-view aria-labelledby="services-title">
 <div class="head section-intro"><div><span class="kicker mono">01 / AST.CAT</span><h2 id="services-title" class="view-title" tabindex="-1">Услуги сервиса</h2></div><span class="route-index">04 услуги</span></div>
 <nav class="filterbar" aria-label="Подбор услуг">
@@ -494,7 +569,14 @@ dialog{border-radius:11px;border-color:#626262;background:#1c1c1c}
 <li class="promise"><svg class="icon"><use href="#i-check"/></svg><div><h3>Согласуем работу до начала</h3><p>Подтверждаем подходящий вариант, стоимость и срок после осмотра.</p></div></li>
 <li class="promise"><svg class="icon"><use href="#i-check"/></svg><div><h3>Проверяем после ремонта</h3><p>Смотрим результат перед выдачей машины.</p></div></li>
 </ul>
-</section></div></section>
+</section></div><div class="work-extras"><article class="case"><div class="case-copy">
+<span class="kicker mono">Отзывы клиентов</span><h3>AST.CAT в 2ГИС</h3>
+<p class="sub">Почитайте отзывы о сервисе, посмотрите фото и найдите въезд с Жетиген.</p>
+<a class="review-link" href="https://2gis.kz/astana/firm/70000001063376896/tab/reviews">Читать отзывы в 2ГИС <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div></article>
+<div class="faq-card"><h3>Частые вопросы</h3>
+<details><summary>Как узнать стоимость ремонта?</summary><p>Напишите марку, модель и год машины и коротко опишите, что беспокоит. Точную стоимость согласуем после осмотра.</p></details>
+<details><summary>Как узнать цену катализатора?</summary><p>Укажите автомобиль и приложите фото детали, если она уже снята. <a href="/priem-katalizatorov.html"><u>Подробнее о приёме</u></a>.</p></details>
+<details><summary>Как к вам доехать?</summary><p>Сервис находится по адресу Астана, Жетиген, 14/3. В карточке 2ГИС можно посмотреть вход и построить маршрут.</p></details></div></div></section>
 <section id="contacts" class="wrap route-view route-page contact-shell" data-view aria-labelledby="contacts-title">
 <div class="head section-intro"><div><span class="kicker mono">03 / AST.CAT</span><h2 id="contacts-title" class="view-title" tabindex="-1">Запись в сервис</h2></div><span class="route-index">Астана</span></div>
 <div class="contact">
@@ -531,6 +613,7 @@ const COMPANY={name:'AST.CAT',city:'Астана',address:'Жетиген, 14/3'
 // Реальные видео и обложки: у каждой услуги заполните video (URL MP4 или WebM),
 // poster (URL JPG/WebP) и clip (длительность, например '0:24'). Удалите demo либо
 // оставьте его резервом. Внешний видеофайл не запрашивается до открытия карточки.
+const SERVICE_PAGES={"cat":"udalenie-katalizatora.html","flame":"ustanovka-plamegasiteley.html","ecu":"proshivka-evro-2.html","sensor":"prostavki-lyambda-zond.html","intake":"priem-katalizatorov.html"};
 const SERVICES=[
  {
   "id": "cat",
@@ -625,7 +708,7 @@ if(safeMediaUrl(s.poster)){const img=el('img','poster-img');img.loading='lazy';i
 poster.append(el('span','poster-tag mono','0'+(i+1)+' / AST'));
 const play=el('span','play');play.append(svg('i-play'));poster.append(play,el('span','time mono',s.clip||(s.demo?'0:12':'Этапы')));
 const body=el('span','svc-body');const micro=el('span','micro','Смотреть процесс');micro.append(svg('i-arrow'));
-body.append(el('span','svc-title',s.title),el('span','svc-desc',s.desc),micro);card.append(poster,body);li.append(card);grid.append(li);
+body.append(el('span','svc-title',s.title),el('span','svc-desc',s.desc),micro);card.append(poster,body);const direct=el('a','svc-page','Об услуге');direct.href='/'+SERVICE_PAGES[s.id];direct.setAttribute('aria-label','Об услуге: '+s.title);direct.append(svg('i-arrow'));li.append(card,direct);grid.append(li);
 const option=el('option','',s.title);option.value=s.id;select.append(option);
 card.addEventListener('click',()=>openProcess(s,card));
 });
