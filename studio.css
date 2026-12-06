@@ -24,3 +24,28 @@ dialog{width:min(536px,100% - 24px);max-height:calc(100dvh - 24px);background:#f
  .hero .buttons{display:grid;grid-template-columns:1.12fr 1fr;gap:5px}
  .hero .buttons .action{padding-inline:5px;gap:5px}
 }
+
+
+/* Start with the customer's symptom, not a technical illustration. */
+.quick-visit{margin:11px;padding:15px;background:#f5f5e8;color:#1b3025;border:1px solid #cdd8be;border-radius:13px;align-self:center;min-width:0;animation:entrance .46s ease-out .09s both}
+.hero .quick-visit .eyebrow{color:#3b6342;letter-spacing:.10em}
+.quick-visit h2{font-size:clamp(1.75rem,5vw,3rem);line-height:1.02;letter-spacing:-.055em;margin:7px 0;font-weight:880}
+.quick-intro{color:#435e4c;font-size:.79rem;line-height:1.4;margin-bottom:11px}
+.quick-visit .symptom-options{gap:5px}.quick-visit .symptom-options button{min-height:45px;font-size:.71rem;padding:6px 8px}
+.quick-visit .symptom-answer{padding:10px;background:#e8eedb;border:1px solid #c7d4b7;border-radius:7px;min-height:110px}
+.quick-visit .symptom-answer h3{font-size:.95rem}
+.quick-visit .symptom-answer p{font-size:.79rem}
+.quick-visit .text-link{background:#1d3b30;color:#f7f8ed;border-radius:7px;text-decoration:none;padding:8px 9px;min-height:44px;font-size:.75rem}
+.quick-visit .text-link:hover{background:#2e5443}
+@media(min-width:700px){
+ .quick-visit{margin:19px 21px 19px 13px;padding:19px}
+ .quick-intro{font-size:.88rem}
+ .quick-visit .symptom-options button{font-size:.78rem}
+ .quick-visit .symptom-answer{min-height:89px}
+ .quick-visit .symptom-answer p{font-size:.86rem}
+}
+@media(min-width:1070px){
+ .quick-visit{margin:22px 28px 22px 15px;padding:24px}
+ .hero{min-height:450px}
+ .quick-visit .symptom-options button{padding-inline:11px}
+}

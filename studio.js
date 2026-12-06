@@ -33,22 +33,6 @@ function handleOldLink(){
 }
 window.addEventListener('hashchange',handleOldLink);handleOldLink();
 
-const points={
- in:['01','Вход: соединение с первой частью трубы.'],
- body:['02','Корпус: центральная часть детали.'],
- out:['03','Выход: соединение со следующей частью трубы.']
-};
-const figure=$('.hero-figure'), pointButtons=[...document.querySelectorAll('.art-buttons button')];
-figure.dataset.point='body';let frame;
-pointButtons.forEach(b=>b.addEventListener('click',()=>{
- const p=points[b.dataset.point];
- figure.dataset.point=b.dataset.point;
- pointButtons.forEach(q=>q.setAttribute('aria-pressed',String(q===b)));
- $('#art-count').textContent=p[0]+' / 03';$('#art-caption').textContent=p[1];
- figure.classList.remove('pulse');cancelAnimationFrame(frame);
- if(!reduce.matches)frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>figure.classList.add('pulse'))});
-}));
-
 const dialog=$('#process'), video=$('#process-video'), videoNote=$('#video-note');
 let activeService='',playerNonce=0,trigger=null,afterOrder=false;
 for(const b of document.querySelectorAll('[data-preview]'))b.addEventListener('click',async()=>{
