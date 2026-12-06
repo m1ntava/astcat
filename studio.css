@@ -91,3 +91,50 @@ dialog{width:min(536px,100% - 24px);max-height:calc(100dvh - 24px);background:#f
  .card h3{font-size:1.13rem}
 }
 @media(min-width:1070px){.video-cover{aspect-ratio:1.48}.cover-button .cover-play{width:44px;height:44px}}
+
+
+/* Clear paths: one bright action, quieter alternatives, responsive motion. */
+:root{--action-lime:#eaf5a7;--action-ink:#172e23}
+.hero::before{background:radial-gradient(ellipse at 13% 108%,#88ac5c6b,transparent 49%),radial-gradient(ellipse at 89% 8%,#4e735b56,transparent 46%)}
+.action.main-cta{position:relative;isolation:isolate;overflow:hidden;min-height:52px;border-color:#f2fac9;background:var(--action-lime);color:var(--action-ink);box-shadow:0 6px 16px #121f1a34;transition:transform .18s ease,background-color .21s,color .21s,box-shadow .21s}
+.main-cta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(108deg,transparent 30%,#ffffffa0 50%,transparent 69%);transform:translateX(-115%)}
+.action.main-cta:hover,.action.main-cta:focus-visible{background:#f4fad2;box-shadow:0 8px 21px #172d224d}
+.main-cta:hover::before,.main-cta:focus-visible::before{animation:button-sweep .48s ease-out both}
+.main-cta .cta-arrow{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#294739;color:#f4f9dd;transition:transform .20s ease,background-color .20s}
+.main-cta:hover .cta-arrow,.main-cta:focus-visible .cta-arrow{transform:translateX(3px);background:#1a3329}
+.main-cta:active{transform:scale(.98)}
+.hero .hero-cta:focus-visible,.form .main-cta:focus-visible{outline-color:#f5fac4;outline-offset:4px}
+.secondary-cta{border-color:#88a090!important;transition:background-color .18s,transform .18s,border-color .18s}
+.secondary-cta:hover,.secondary-cta:focus-visible{border-color:#d2e0bc!important}
+.site-nav a{position:relative;isolation:isolate}
+.site-nav a::after{content:"";position:absolute;bottom:7px;left:11px;right:11px;height:1px;background:#46684d;transform:scaleX(0);transform-origin:left;transition:transform .20s ease}
+.site-nav a:hover::after,.site-nav a:focus-visible::after{transform:scaleX(1)}
+.quick-visit .symptom-options button{transition:background-color .19s,color .19s,border-color .19s,transform .19s}
+.quick-visit .symptom-options button:active{transform:scale(.97)}
+.quick-visit .symptom-answer{border-left-width:3px;border-left-color:#8b9d66}
+.quick-visit .text-link .icon{transition:transform .20s}
+.quick-visit .text-link:focus-visible .icon,.quick-visit .text-link:hover .icon{transform:translateX(4px)}
+.video-cover .cover-play{box-shadow:0 4px 17px #10241f72}.video-cover:focus-within .cover-play{background:var(--mint)}
+.booking-section:target .booking{animation:booking-arrival .50s cubic-bezier(.2,.7,.25,1) both}
+.form :is(input,textarea,select){transition:background-color .16s,border-color .16s,box-shadow .16s}
+.form :is(input,textarea,select):focus{background:#fffff5;border-color:#a9c27e;outline:2px solid #daef9a;outline-offset:2px}
+.form .prefill-flash{animation:prefill-flash .72s ease-out}
+.message-preview{border:1px solid #7f9e88;border-radius:7px;overflow:hidden;background:#203c32;color:#f5f4e9}
+.message-preview[open] summary,.message-preview summary:hover{background:#365c4e;color:#fafcf0}
+.message-preview summary{min-height:42px;padding:7px 9px;color:#eff3e7}
+.message-preview p{color:#edf3e6;padding:5px 10px 9px;margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem}
+.form .main-cta{justify-content:space-between}
+.form .main-cta .cta-arrow{margin-left:auto}
+.form .main-cta>span:nth-child(2){margin-inline:auto}
+@keyframes button-sweep{to{transform:translateX(115%)}}
+@keyframes booking-arrival{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes prefill-flash{from{background:#ebf5be}to{background:#f9faf4}}
+@media(max-width:699px){
+ .hero .buttons .main-cta{min-height:47px}
+ .hero .main-cta .cta-arrow{width:22px;height:22px}
+ .site-nav a::after{left:7px;right:7px;bottom:5px}
+ .mobile-dock,.mobile-dock.dock-away{display:block;transition:transform .25s cubic-bezier(.2,.7,.3,1),opacity .20s ease,visibility .25s}
+ .mobile-dock.dock-away{visibility:hidden;pointer-events:none;opacity:0;transform:translateY(100%)}
+ .mobile-dock .main-cta{min-height:47px;box-shadow:none}
+ .mobile-dock .cta-arrow{width:23px;height:23px}
+}

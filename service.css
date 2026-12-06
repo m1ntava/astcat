@@ -54,3 +54,11 @@ details p{padding-bottom:10px;color:var(--mute);font-size:.8rem}
 .breadcrumbs,.foot{color:#475a4d}
 details[open] summary{color:#2c533d}
 .others a:hover{color:#315e41}
+
+
+/* The same primary cue on direct service pages. */
+.hero .cta{background:#eaf5a7;color:#172e23;border:1px solid #f2fac9;box-shadow:0 6px 16px #121f1a36}
+.hero .cta:hover,.hero .cta:focus-visible{background:#f4fad2;transform:translateY(-2px)}
+.hero .cta svg{transition:transform .18s ease}
+.hero .cta:hover svg,.hero .cta:focus-visible svg{transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){.hero .cta svg{transition:none}}

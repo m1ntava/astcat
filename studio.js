@@ -2,7 +2,7 @@
 const $=selector=>document.querySelector(selector);
 const wa='https://wa.me/77057009894';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const serviceSelect=$('#selected-service'), form=$('#request'), details=form.elements.details;
+const serviceSelect=$('#selected-service'), form=$('#request'), details=form.elements.details, preview=$('#message-preview'), previewText=$('#message-text');
 const symptoms={
  noise:{label:'Шумит выхлоп',title:'Осмотр выхлопа',copy:'Если звук стал громче или появился дребезг, начнём с осмотра выхлопной системы. По шуму одному причину не определить.'},
  check:{label:'Горит значок двигателя',title:'Проверка ошибок',copy:'Индикатор не говорит, какая деталь вышла из строя. Начнём со считывания ошибок и проверки причины.'},
@@ -26,6 +26,7 @@ $('#book-symptom').addEventListener('click',()=>{
   const merged=value+' '+details.value;
   if(merged.length<=details.maxLength){details.value=merged;previousPrefill=''}
  }
+ refreshPreview();highlight(details);
 });
 function handleOldLink(){
  const match=/^#services\?filter=(noise|check|power)$/.exec(location.hash);
@@ -50,17 +51,48 @@ $('#close-process').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();video.hidden=true;if(afterOrder)serviceSelect.focus({preventScroll:true});else trigger?.focus({preventScroll:true})});
 video.addEventListener('error',()=>{if(dialog.open){video.hidden=true;videoNote.textContent='Видео не загрузилось. Этапы можно прочитать ниже.'}});
-$('#order').addEventListener('click',()=>{serviceSelect.value=activeService;afterOrder=true;dialog.close();if(location.hash!=='#contacts')history.pushState(null,'','#contacts');$('#contacts').scrollIntoView()});
+$('#order').addEventListener('click',()=>{serviceSelect.value=activeService;refreshPreview();highlight(serviceSelect);afterOrder=true;dialog.close();if(location.hash!=='#contacts')history.pushState(null,'','#contacts');$('#contacts').scrollIntoView()});
+function buildMessage(){
+ const car=form.elements.car.value.trim();
+ if(!car)return '';
+ const service=serviceSelect.options[serviceSelect.selectedIndex]?.textContent.trim();
+ const comment=details.value.trim();
+ return ['Здравствуйте, AST.CAT! Хочу записаться на осмотр.','Автомобиль: '+car,'Услуга: '+service,comment?'Что беспокоит: '+comment:''].filter(Boolean).join('\n');
+}
+function refreshPreview(){
+ const msg=buildMessage();
+ preview.hidden=!msg;
+ previewText.textContent=msg;
+}
+function highlight(field){
+ if(reduce.matches)return;
+ field.classList.remove('prefill-flash');
+ requestAnimationFrame(()=>{requestAnimationFrame(()=>field.classList.add('prefill-flash'))});
+}
+form.addEventListener('input',refreshPreview);
+form.addEventListener('change',refreshPreview);
+window.addEventListener('pageshow',refreshPreview);
+refreshPreview();
 form.addEventListener('submit',e=>{
  e.preventDefault();
- const car=form.elements.car.value.trim(),service=serviceSelect.options[serviceSelect.selectedIndex]?.textContent.trim(),comment=details.value.trim();
- if(!car){form.elements.car.value='';form.elements.car.reportValidity();return}
- const msg=['Здравствуйте, AST.CAT! Хочу записаться на осмотр.','Автомобиль: '+car,'Услуга: '+service,comment?'Что беспокоит: '+comment:''].filter(Boolean).join('\n');
+ const msg=buildMessage();
+ if(!msg){form.elements.car.value='';form.elements.car.reportValidity();return}
  location.assign(wa+'?text='+encodeURIComponent(msg));
 });
 if('IntersectionObserver' in window){
  const dock=$('.mobile-dock');
- new IntersectionObserver(([e])=>dock.classList.toggle('dock-away',e.isIntersecting),{threshold:.18}).observe($('#contacts'));
+ const heroCta=$('.hero-cta'), contact=$('#contacts');
+ let heroPassed=false,contactVisible=false;
+ const syncDock=()=>{const hide=!heroPassed||contactVisible;dock.classList.toggle('dock-away',hide);dock.inert=hide};
+ syncDock();
+ const dockObserver=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   if(e.target===heroCta)heroPassed=!e.isIntersecting&&e.boundingClientRect.bottom<=(e.rootBounds?.top??0);
+   if(e.target===contact)contactVisible=e.isIntersecting;
+  }
+  syncDock();
+ },{threshold:0,rootMargin:'-96px 0px -42px 0px'});
+ dockObserver.observe(heroCta);dockObserver.observe(contact);
  if(!reduce.matches){
   const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target)}},{threshold:.08});
   for(const x of document.querySelectorAll('.cards>.card,.visit>li,.story,.faq-list')){
