@@ -106,3 +106,5 @@ h3 { font-size: clamp(1.1rem,1.55vw,1.5rem); line-height: 1.2; letter-spacing: -
   .head-action { padding-inline: 9px; }
   .head-action svg { display: none; }
 }
+.footer a[href="/photos.html"] { font-size: .8rem; }
+@media (max-width: 490px) { .footer { flex-wrap: wrap; row-gap: 8px; padding-top: 18px; } }
