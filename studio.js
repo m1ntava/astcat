@@ -4,7 +4,7 @@ const wa='https://wa.me/77057009894';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const serviceSelect=$('#selected-service'), form=$('#request'), details=form.elements.details, preview=$('#message-preview'), previewText=$('#message-text');
 const symptoms={
- noise:{label:'Шумит выхлоп',title:'Осмотр выхлопа',copy:'Если звук стал громче или появился дребезг, начнём с осмотра выхлопной системы. По шуму одному причину не определить.'},
+ noise:{label:'Шумит выхлоп',title:'Осмотр выхлопа',copy:'Послушаем, откуда идёт звук. Посмотрим гофру, крепления и стыки труб.'},
  check:{label:'Горит значок двигателя',title:'Проверка ошибок',copy:'Индикатор не говорит, какая деталь вышла из строя. Начнём со считывания ошибок и проверки причины.'},
  power:{label:'Пропала тяга',title:'Диагностика причины',copy:'Причин потери тяги несколько. Сначала нужно понять, связана ли проблема с выхлопом.'}
 };
@@ -42,8 +42,8 @@ for(const b of document.querySelectorAll('[data-preview]'))b.addEventListener('c
  trigger=b;activeService=id;afterOrder=false;
  $('#process-title').textContent=s.title;
  $('#process-steps').replaceChildren(...s.steps.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
- videoNote.textContent='Анимированная иллюстрация этапов, не съёмка из мастерской.';
- video.poster='/media/'+id+'.webp';video.src='/media/'+id+'.mp4';
+ videoNote.textContent='Иллюстрированный обзор · 18 секунд';
+ video.poster='/media/'+id+'.webp?v=2';video.src='/media/'+id+'.mp4?v=2';
  video.hidden=false;dialog.showModal();
  if(!reduce.matches)video.play().catch(()=>{});
 });
