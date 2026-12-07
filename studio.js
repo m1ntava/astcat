@@ -43,7 +43,7 @@ for(const b of document.querySelectorAll('[data-preview]'))b.addEventListener('c
  $('#process-title').textContent=s.title;
  $('#process-steps').replaceChildren(...s.steps.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  videoNote.textContent='Иллюстрированный обзор · 18 секунд';
- video.poster='/media/'+id+'.webp?v=2';video.src='/media/'+id+'.mp4?v=2';
+ video.poster='/media/'+id+'.webp?photo=1';video.src='/media/'+id+'.mp4?photo=1';
  video.hidden=false;dialog.showModal();
  if(!reduce.matches)video.play().catch(()=>{});
 });
