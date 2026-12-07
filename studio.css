@@ -149,3 +149,12 @@ dialog .form-note { color: var(--muted); margin-top: 8px; }
   .card-copy .text-link { padding-top: 2px; }
   .section { padding-block: 37px; }
 }
+.card-copy h3 a { color: inherit; text-decoration: none; }
+.card-copy h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.video-cover .cover-button { inset: 0; width: 100%; height: 100%; padding: 12px; align-items: end; justify-content: end; background: transparent; gap: 0; }
+.cover-button::before { display: none; }
+.cover-play, .cover-label { height: 30px; background: #252723; display: inline-flex; align-items: center; }
+.cover-play { padding-left: 9px; border-radius: 3px 0 0 3px; }
+.cover-label { padding: 0 10px 0 6px; border-radius: 0 3px 3px 0; }
+.cover-button:hover .cover-label, .cover-button:hover .cover-play { background: #111310; }
+.video-cover .cover-button:focus-visible { outline-offset: -4px; }
