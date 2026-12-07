@@ -108,3 +108,9 @@ h3 { font-size: clamp(1.1rem,1.55vw,1.5rem); line-height: 1.2; letter-spacing: -
 }
 .footer a[href="/photos.html"] { font-size: .8rem; }
 @media (max-width: 490px) { .footer { flex-wrap: wrap; row-gap: 8px; padding-top: 18px; } }
+.recipient { max-width: 560px; padding-block: clamp(42px,8vw,100px); }
+.recipient h1 { font-size: clamp(2.8rem,6vw,4rem); line-height: 1.1; }
+.recipient p { margin: 12px 0 26px; color: var(--muted); }
+.recipient a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.recipient a:last-child { border-bottom: 1px solid var(--line); }
+.recipient a:hover strong { text-decoration: underline; }

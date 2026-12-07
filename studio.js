@@ -1,6 +1,6 @@
 'use strict';
 const $=selector=>document.querySelector(selector);
-const wa='https://wa.me/77057009894';
+const bookingPage='/zapis.html#text=';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const serviceSelect=$('#selected-service'), form=$('#request'), details=form.elements.details, preview=$('#message-preview'), previewText=$('#message-text');
 const symptoms={
@@ -27,6 +27,7 @@ $('#book-symptom').addEventListener('click',()=>{
   if(merged.length<=details.maxLength){details.value=merged;previousPrefill=''}
  }
  refreshPreview();highlight(details);
+ $('#book-symptom').href=bookingPage+encodeURIComponent(buildMessage() || 'Здравствуйте! Хочу записаться на осмотр. '+details.value);
 });
 function handleOldLink(){
  const match=/^#services\?filter=(noise|check|power)$/.exec(location.hash);
@@ -77,7 +78,7 @@ form.addEventListener('submit',e=>{
  e.preventDefault();
  const msg=buildMessage();
  if(!msg){form.elements.car.value='';form.elements.car.reportValidity();return}
- location.assign(wa+'?text='+encodeURIComponent(msg));
+ location.assign(bookingPage+encodeURIComponent(msg));
 });
 if('IntersectionObserver' in window){
  const dock=$('.mobile-dock');
