@@ -154,3 +154,14 @@ h3 { font-size: clamp(1.1rem,1.55vw,1.5rem); line-height: 1.2; letter-spacing: -
   .recipient a { animation: rise .35s ease-out backwards; }
   .recipient a + a { animation-delay: .08s; }
 }
+dialog.booking-picker { position: fixed; padding: 32px; width: min(460px,calc(100% - 32px)); border: 0; border-top: 4px solid var(--accent); background: var(--paper); color: var(--ink); border-radius: 4px; }
+.booking-picker::backdrop { background: #111611aa; }
+.booking-picker form { display: flex; justify-content: end; }
+.booking-picker button { width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; font-size: 24px; }
+.booking-picker h2 { font-size: clamp(2rem,5vw,3rem); margin-top: 8px; }
+.booking-picker p { color: var(--muted); margin: 12px 0 20px; }
+.picker-links a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.picker-links span { font-size: .8rem; }
+.picker-links a:hover strong { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { .booking-picker[open] { animation: rise .22s ease-out; } }
+@media (max-width: 650px) { dialog.booking-picker { margin: auto 0 0; width: 100%; max-width: 100%; padding: 18px var(--gutter) max(26px,env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; } }

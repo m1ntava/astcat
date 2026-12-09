@@ -184,3 +184,10 @@ dialog .form-note { color: var(--muted); margin-top: 8px; }
   .card:is(:hover,:focus-within) .video-cover::after { transform: scaleX(1); }
 }
 @keyframes title-in { from { transform: translateY(106%); } to { transform: none; } }
+@media (max-width: 650px) {
+  .hero .hero-photo { position: absolute; inset: 0; height: 100%; }
+  .hero .hero-photo img { object-position: 58% center; }
+  .hero::after { display: block; background: linear-gradient(110deg,#151713ec 12%,#181a16b8 62%,#15171366); }
+  .hero-inner { min-height: clamp(425px,63svh,535px); align-items: end; padding-block: 36px; }
+  .hero-eyebrow { margin-bottom: 18px; }
+}
