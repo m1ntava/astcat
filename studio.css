@@ -158,3 +158,29 @@ dialog .form-note { color: var(--muted); margin-top: 8px; }
 .cover-label { padding: 0 10px 0 6px; border-radius: 0 3px 3px 0; }
 .cover-button:hover .cover-label, .cover-button:hover .cover-play { background: #111310; }
 .video-cover .cover-button:focus-visible { outline-offset: -4px; }
+/* An angled edge echoes the three strokes of the workshop mark. */
+.hero { background: #20221f; }
+.hero h1 .title-line { display: block; overflow: clip; color: inherit; padding-bottom: .04em; margin-bottom: -.04em; }
+.title-line b { display: block; font-weight: inherit; }
+.hero h1 .title-line:last-child { color: #ff8053; }
+@media (min-width: 801px) {
+  .hero-photo { left: 39%; width: 61%; clip-path: polygon(16% 0,100% 0,100% 100%,0 100%); }
+  .hero-photo img { object-position: 60% center; }
+  .hero::after { background: linear-gradient(90deg,#20221f 26%,#20221fbf 44%,transparent 70%); }
+  .hero-inner { padding-block: clamp(42px,4vw,76px); }
+  .hero h1 { font-size: clamp(4.7rem,7vw,8.5rem); }
+}
+.card { background: #fffefa; border-bottom: 1px solid var(--line); }
+.card-copy { padding: 18px clamp(14px,1.4vw,23px) 12px; }
+.card:focus-within { outline: 1px solid var(--ink); }
+.cover-play .icon { fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: none; }
+  .title-line b { animation: title-in .65s cubic-bezier(.2,.72,.2,1) both; }
+  .title-line:nth-child(2) b { animation-delay: 75ms; }
+  .title-line:nth-child(3) b { animation-delay: 150ms; }
+  .hero-copy .buttons { animation: rise .42s .18s both; }
+  .card .video-cover::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .32s; pointer-events: none; }
+  .card:is(:hover,:focus-within) .video-cover::after { transform: scaleX(1); }
+}
+@keyframes title-in { from { transform: translateY(106%); } to { transform: none; } }
