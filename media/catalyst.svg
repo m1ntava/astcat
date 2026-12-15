@@ -1,0 +1,132 @@
+<svg class="converter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 548" fill="none" aria-labelledby="cat-title cat-desc" role="img">
+<title id="cat-title">Автомобильный катализатор в разрезе</title>
+<desc id="cat-desc">Внутри стального корпуса расположен керамический блок. Выхлопные газы проходят через его соты.</desc>
+<defs>
+ <linearGradient id="steel" x1="0" x2="0" y2="1">
+  <stop stop-color="#dce6f3"/><stop offset=".019" stop-color="#7f90a5"/><stop offset=".055" stop-color="#50647d"/>
+  <stop offset=".14" stop-color="#99aabc"/><stop offset=".26" stop-color="#e3ebf6"/><stop offset=".29" stop-color="#f7fafc"/>
+  <stop offset=".36" stop-color="#b2c5d9"/><stop offset=".48" stop-color="#5c6c82"/><stop offset=".54" stop-color="#40516a"/>
+  <stop offset=".58" stop-color="#1b2a42"/><stop offset=".64" stop-color="#0d1827"/><stop offset=".82" stop-color="#273749"/>
+  <stop offset=".94" stop-color="#627387"/><stop offset=".982" stop-color="#233446"/><stop offset="1" stop-color="#8fa1b5"/>
+ </linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2=".2" y2="1">
+  <stop stop-color="#d2d9e2"/><stop offset=".17" stop-color="#fafbff"/><stop offset=".33" stop-color="#5b6167"/><stop offset=".55" stop-color="#26344a"/><stop offset=".8" stop-color="#99a2ac"/><stop offset="1" stop-color="#3c424a"/>
+ </linearGradient>
+ <linearGradient id="flare" x1="0" y1="0" x2="1" y2="0">
+  <stop stop-color="#242932"/><stop offset=".2" stop-color="#4b5360"/><stop offset=".47" stop-color="#11151b"/><stop offset=".64" stop-color="#303f56"/><stop offset="1" stop-color="#566981"/>
+ </linearGradient>
+ <linearGradient id="cone" x1=".45" y1="0" x2=".68" y2="1">
+  <stop stop-color="#afb8c3"/><stop offset=".15" stop-color="#565f6b"/><stop offset=".32" stop-color="#959eab"/><stop offset=".47" stop-color="#e8ebee"/><stop offset=".56" stop-color="#666c74"/><stop offset=".7" stop-color="#192739"/><stop offset=".78" stop-color="#0a1828"/><stop offset=".95" stop-color="#4e5b70"/><stop offset="1" stop-color="#9a9fa6"/>
+ </linearGradient>
+ <linearGradient id="exit" x1=".7" y1="0" x2=".22" y2="1">
+  <stop stop-color="#152437"/><stop offset=".16" stop-color="#516379"/><stop offset=".32" stop-color="#e2e8ef"/><stop offset=".41" stop-color="#8293ad"/><stop offset=".58" stop-color="#203046"/><stop offset=".73" stop-color="#0d182b"/><stop offset=".88" stop-color="#5c6e82"/><stop offset="1" stop-color="#223449"/>
+ </linearGradient>
+ <linearGradient id="ceramic" x1="0" x2="0" y2="1">
+  <stop stop-color="#39322c"/><stop offset=".08" stop-color="#968473"/><stop offset=".31" stop-color="#eee2d3"/><stop offset=".46" stop-color="#d0b99b"/><stop offset=".67" stop-color="#948269"/><stop offset="1" stop-color="#3c352d"/>
+ </linearGradient>
+ <radialGradient id="face" cx=".34" cy=".42" r=".65">
+  <stop stop-color="#fff6e6"/><stop offset=".3" stop-color="#f9e8cd"/><stop offset=".65" stop-color="#d9c1a3"/><stop offset=".91" stop-color="#ab9074"/><stop offset="1" stop-color="#63513d"/>
+ </radialGradient>
+ <linearGradient id="inner" x1="0" x2="0" y2="1">
+  <stop stop-color="#192436"/><stop offset=".42" stop-color="#080f1b"/><stop offset=".9" stop-color="#324156"/><stop offset="1" stop-color="#11141c"/>
+ </linearGradient>
+ <linearGradient id="shade"><stop stop-color="#06070b" stop-opacity=".6"/><stop offset=".33" stop-color="#454953" stop-opacity="0"/><stop offset=".88" stop-color="#080f1b" stop-opacity="0"/><stop offset="1" stop-color="#080a0c" stop-opacity=".5"/></linearGradient>
+ <pattern id="grain" width="91" height="11" patternUnits="userSpaceOnUse">
+  <path d="M0 1h89M9 5h61M23 9h65" stroke="white" stroke-width=".42" opacity=".32"/>
+  <path d="M4 3h67M13 6h42M56 10h32" stroke="#181b22" stroke-width=".65" opacity=".26"/>
+ </pattern>
+ <pattern id="cells" width="12" height="20.784" patternUnits="userSpaceOnUse">
+  <path d="m1 0 2.5-5.196h5L11 0 8.5 5.196h-5ZM-5 10.392l2.5-5.196h5l2.5 5.196-2.5 5.196h-5Zm12 0 2.5-5.196h5l2.5 5.196-2.5 5.196h-5ZM1 20.784l2.5-5.196h5l2.5 5.196-2.5 5.196h-5Z" fill="#362f29" stroke="#e4ccb4" stroke-opacity=".65" stroke-width="1.6"/>
+ </pattern>
+ <pattern id="fins" width="8" height="6" patternUnits="userSpaceOnUse">
+  <rect width="8" height="3.8" fill="#3c352c" opacity=".82"/><path d="M0 4h8" stroke="#f7e7d4" stroke-width=".65"/>
+ </pattern>
+ <path id="band" d="M-4-151C89-122 90 124-4 151h15C103 128 103-127 11-151Z"/>
+ <g id="weld">
+  <path d="M0-148C89-120 90 121 0 148" stroke="#090b0f" stroke-width="13"/>
+  <path d="M0-148C89-120 90 121 0 148" stroke="url(#edge)" stroke-width="10"/>
+  <path d="M0-148C89-120 90 121 0 148" stroke="#141922" stroke-width="9" stroke-dasharray="1.4 4.5" opacity=".75"/>
+ </g>
+ <g id="collar">
+  <path d="M-6-53C29-46 29 45-6 53H5C40 45 40-45 5-53Z" fill="url(#steel)" stroke="#07090d" stroke-width="1.6"/>
+  <path d="M3-52C38-45 38 45 3 52" stroke="#fff" opacity=".45"/>
+ </g>
+ <g id="tail-section">
+  <path d="M650-49H796a24 49 0 0 1 0 98H650Z" fill="url(#steel)" stroke="#636a70"/>
+  <path d="M655-48h141a23 48 0 0 1 0 96H655Z" fill="url(#grain)"/>
+  <path d="M652-48h114M665 47h128" stroke="#f4f8ff" opacity=".45"/>
+  <use href="#collar" x="773"/></g><g id="outlet">
+  <path d="M553-144Q605-139 677-50C710-42 710 42 677 50Q605 139 553 144Z" fill="url(#exit)" stroke="#8992a0"/>
+  <path d="M604-82 683-33 683-26 611-54Z" fill="#fff" opacity=".17"/>
+  <path d="M590 126Q627 107 677 50" stroke="#aaa" stroke-width="2"/>
+  <use href="#collar" x="677"/><use href="#collar" x="692"/>
+ </g>
+ <g id="inlet">
+  <path d="M38-49H162a24 49 0 0 1 0 98H38Z" fill="url(#steel)" stroke="#80858d"/>
+  <path d="M38-49H162a24 49 0 0 1 0 98H38Z" fill="url(#grain)"/>
+  <path d="M38-49H162a24 49 0 0 1 0 98H38Z" fill="url(#shade)" opacity=".63"/>
+  <ellipse cx="38" rx="26" ry="50" fill="url(#edge)" stroke="#e6ecf3"/>
+  <ellipse cx="38" rx="21.5" ry="44" fill="url(#inner)" stroke="#0a0d12" stroke-width="2"/>
+  <path d="M43-42C18-42 8 31 40 44C8 39 10-48 43-42Z" fill="#d7dee5"/>
+  <use href="#collar" x="133"/>
+ </g>
+ <path id="body" d="M250-145H550a70 145 0 0 1 0 290H250Z"/>
+ <path id="nose" d="M147-49Q156-50 171-67L211-121Q229-145 249-145C337-127 337 127 249 145Q229 145 211 121L171 67Q156 50 147 49C178 45 178-45 147-49Z"/>
+ <g id="skin">
+  <use href="#body" fill="url(#steel)" stroke="#e3e8eb" stroke-width="1.25"/>
+  <use href="#body" fill="url(#grain)"/>
+  <use href="#body" fill="url(#shade)" opacity=".8"/>
+  <path d="M275-142h275M277 142h275" stroke="#12151b" stroke-width="1.2"/>
+  <path d="M307-56h282M294-62h284M317 103h257" stroke="white" opacity=".24"/>
+  <use href="#nose" fill="url(#cone)" stroke="#a7adb6" stroke-width="1.4"/>
+  <use href="#nose" fill="url(#grain)" opacity=".64"/>
+  <path d="M168-23 282-89 292-80 170-15Z" fill="white" opacity=".25"/>
+  <path d="M179 64 241 132M196 78l32 41" stroke="#d5dce5" opacity=".6"/>
+  <use href="#weld" x="244"/><use href="#band" x="253" fill="url(#steel)" stroke="#1b1e24"/>
+  <use href="#weld" x="537"/>
+  <use href="#band" x="550" fill="url(#steel)" stroke="#20242c"/>
+ </g>
+ <path id="core" d="M326-125H508a61 125 0 0 1 0 250H326Z"/>
+ <clipPath id="core-clip"><use href="#core"/></clipPath>
+ <clipPath id="lower"><path d="M120 62H510C568 62 582-73 510-147H659V170H120Z"/></clipPath>
+ <linearGradient id="gas"><stop stop-color="#005de0" stop-opacity="0"/><stop offset=".45" stop-color="#2094ff"/><stop offset="1" stop-color="#c2f5ff"/></linearGradient>
+</defs>
+<g transform="translate(430 269) rotate(-25) translate(-418 0)">
+ <use class="tail-pipe" href="#tail-section"/><use href="#outlet"/>
+ <path d="M147-49Q156-50 171-67L211-121Q229-145 249-145H550a70 145 0 0 1 0 290H249Q229 145 211 121L171 67Q156 50 147 49Z" fill="url(#inner)" stroke="#8e949c" stroke-width="3"/>
+ <path d="M155-48Q165-50 176-65L216-118Q231-140 250-140H543" stroke="#e8edf4" stroke-width="2"/>
+ <path d="M157-43 180-58 224-116 244-125H520" stroke="#4a4f58" stroke-width="4"/>
+ <path d="M154-47 217-118 292-138Q237-43 271 62H169Q191-15 154-47Z" fill="url(#gas)" opacity=".14"/>
+ <g class="matrix"><use href="#core" fill="url(#ceramic)"/>
+ <use href="#core" fill="url(#fins)"/>
+ <g clip-path="url(#core-clip)">
+  <path d="M481-135C551-78 551 78 481 135" stroke="#f8e6ca" stroke-width="6" opacity=".8"/>
+  <path d="M488-135C558-78 558 78 488 135" stroke="#564738" stroke-width="5"/>
+  <path d="M370-130C436-89 441 89 370 130" stroke="#91806e" opacity=".5" stroke-width="3"/>
+ </g>
+ <ellipse cx="325" rx="70" ry="132" fill="url(#edge)" stroke="#0c0e13" stroke-width="3"/>
+ <ellipse cx="325" rx="66" ry="127" fill="#887559" stroke="#f7edde" stroke-width="3"/>
+ <ellipse cx="325" rx="64" ry="125" fill="url(#face)"/>
+ <ellipse cx="325" rx="64" ry="125" fill="url(#cells)"/>
+ <ellipse cx="325" rx="63" ry="124" stroke="#f7edde" stroke-width="1.8"/>
+ </g>
+ <g class="stream" opacity="0" stroke-linecap="round" stroke-width="3" stroke="url(#gas)">
+  <path d="M138-26Q187-26 284-77M148-13Q210-13 279-38M141 0H282M153 13Q221 13 286 39" stroke="#63d5ff"/>
+  <path d="M391-32H550M400-8H561M401 16H561M392 40H555" opacity=".8"/>
+ </g>
+ <use href="#skin" clip-path="url(#lower)"/>
+ <path d="M173 62H510C568 62 582-73 510-147" stroke="#12151a" stroke-width="10"/>
+ <path d="M173 62H510C568 62 582-73 510-147" stroke="url(#edge)" stroke-width="6"/>
+ <path d="M173 60H510C566 60 580-73 508-145" stroke="#fff" opacity=".75" stroke-width="1.5"/>
+ <g class="cover" opacity="0"><use href="#skin"/></g>
+ <use class="head-pipe" href="#inlet"/><use href="#collar" x="149"/>
+</g>
+<g class="leaders" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="20" fill="#233952">
+ <g class="cell-tag"><path d="M316 261 173 124H39" stroke="#3365a4" fill="none" stroke-width="1.9"/>
+ <circle cx="316" cy="261" r="12" fill="#0d5ae5" fill-opacity=".95" stroke="#f7fbff" stroke-width="2"/><circle cx="316" cy="261" r="5" fill="#fff"/>
+ <text x="39" y="106">Соты</text></g>
+ <path d="M535 323 650 438H803" stroke="#3365a4" fill="none" stroke-width="1.9"/>
+ <circle cx="535" cy="323" r="12" fill="#0d5ae5" fill-opacity=".95" stroke="#f7fbff" stroke-width="2"/><circle cx="535" cy="323" r="5" fill="#fff"/>
+ <text x="650" y="422">Корпус</text>
+</g>
+</svg>

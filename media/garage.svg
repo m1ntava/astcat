@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" fill="none" role="img" aria-label="Векторная иллюстрация ремонтного бокса">
+<defs>
+ <linearGradient id="bay-wall" x1="0" x2="0" y2="1">
+  <stop stop-color="#b9cde2"/><stop offset=".25" stop-color="#e6f0f9"/><stop offset="1" stop-color="#c4d4e5"/>
+ </linearGradient>
+ <linearGradient id="bay-floor" x1="0" x2="0" y2="1">
+  <stop stop-color="#aabed3"/><stop offset=".53" stop-color="#dce7f3"/><stop offset="1" stop-color="#c4d6ea"/>
+ </linearGradient>
+ <linearGradient id="bay-window" x1="0" x2="0" y2="1">
+  <stop stop-color="#cedff1"/><stop offset="1" stop-color="#fcfeff"/>
+ </linearGradient>
+ <pattern id="bay-roller" width="12" height="14" patternUnits="userSpaceOnUse">
+  <rect width="12" height="14" fill="#d2dfec"/>
+  <path d="M0 13H12" stroke="#aabbce" stroke-width="2"/>
+  <path d="M0 0H12" stroke="#fff" stroke-width="2"/>
+ </pattern>
+ <g id="bay-light">
+  <path d="M-34 0V24M34 0V24" stroke="#829ab3"/>
+  <path d="M-52 22H52V27H-52Z" fill="#92a8bf"/>
+  <path d="M-50 27H50" stroke="#fff" stroke-width="4"/>
+ </g>
+ <g id="bay-tire">
+  <rect width="51" height="15" rx="5" fill="#465e7a"/>
+  <path d="M4 4H47M3 8H48M5 12H46" stroke="#7790ae" stroke-width="1.5"/>
+  <path d="M4 12V3M46 3V12" stroke="#394e68" stroke-width="3"/>
+ </g>
+</defs>
+<rect width="600" height="158" fill="url(#bay-wall)"/>
+<path d="M0 106H600V155H0Z" fill="#93adcd"/>
+<path d="M0 96H600V103H0Z" fill="#336cc2"/>
+<path d="M0 90H600" stroke="#7fa8d9" stroke-width="3"/>
+<path d="M0 151H600" stroke="#657d97" stroke-width="7"/>
+<path d="M0 155H600V270H0Z" fill="url(#bay-floor)"/>
+<path d="M-20 249 110 155M83 270 179 155M512 270 421 155M631 253 492 155M0 220H600M0 176H600" stroke="#98afc9" opacity=".55"/>
+<path d="M40 260 148 165H161L62 260ZM560 260 451 165H438L538 260Z" fill="#f5faff" opacity=".89"/>
+<path d="M88 254 121 225H479L513 254Z" fill="#eff6ff" opacity=".23"/>
+<path d="M0 155V23H115V155Z" fill="url(#bay-roller)"/>
+<path d="M0 21H117V155" stroke="#7e96b1" stroke-width="5"/>
+<path d="M0 83H96V62H0Z" fill="url(#bay-window)" stroke="#90a9c3" stroke-width="3"/>
+<path d="M44 62V83" stroke="#90a9c3" stroke-width="4"/>
+<path d="M143 43H473V80H143Z" fill="url(#bay-window)"/>
+<path d="M158 80 194 43H224L187 80ZM259 80 293 43H309L274 80ZM371 80 404 43H438L405 80Z" fill="white" opacity=".48"/>
+<path d="M143 43H473V80H143Z M198 43V80M253 43V80M308 43V80M363 43V80M418 43V80" stroke="#9eb4cb" stroke-width="3"/>
+<path d="M143 58H473" stroke="#aac0d6" stroke-width="2"/>
+<path d="M123 0V155M493 0V155" stroke="#abc0d8" stroke-width="12"/>
+<path d="M118 0V155M488 0V155" stroke="#fff" stroke-width="2"/>
+<path d="M0 4H600" stroke="#8fa7c1" stroke-width="8"/>
+<use href="#bay-light" x="195"/><use href="#bay-light" x="421"/>
+<use href="#bay-tire" x="23" y="146"/><use href="#bay-tire" x="24" y="130"/><use href="#bay-tire" x="22" y="114"/>
+<path d="M514 33H596V110H514Z" fill="#abc3dc" stroke="#91acc8" stroke-width="3"/>
+<g stroke="#6582a4" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+ <path d="M526 45q-5 10 3 10t3-10M529 55V86m10-41q-4 9 3 9t3-9m-3 9v25M554 43v34M569 44v20M582 44v20"/>
+ <path d="M569 61V79M582 60V79" stroke="#2d62b1" stroke-width="7"/>
+</g>
+<path d="M510 95H600V156H510Z" fill="#406aaa"/>
+<path d="M507 94H600" stroke="#41628a" stroke-width="6"/>
+<path d="M517 105H573M517 117H573M517 129H573M517 141H573" stroke="#9dbde3" stroke-width="3"/>
+<path d="M580 99V152" stroke="#244774" stroke-width="2"/>
+<path d="M521 156H531M580 156H590" stroke="#374b66" stroke-width="6"/>
+</svg>

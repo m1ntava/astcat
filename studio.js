@@ -1,103 +1,195 @@
-'use strict';
-const $=selector=>document.querySelector(selector);
-const bookingPage='/zapis.html#text=';
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const serviceSelect=$('#selected-service'), form=$('#request'), details=form.elements.details, preview=$('#message-preview'), previewText=$('#message-text');
-const symptoms={
- noise:{label:'Шумит выхлоп',title:'Осмотр выхлопа',copy:'Послушаем, откуда идёт звук. Посмотрим гофру, крепления и стыки труб.'},
- check:{label:'Горит значок двигателя',title:'Проверка ошибок',copy:'Индикатор не говорит, какая деталь вышла из строя. Начнём со считывания ошибок и проверки причины.'},
- power:{label:'Пропала тяга',title:'Диагностика причины',copy:'Причин потери тяги несколько. Сначала нужно понять, связана ли проблема с выхлопом.'}
-};
-const symptomButtons=[...document.querySelectorAll('[data-symptom]')];
-let activeSymptom='noise',previousPrefill='';
-function setSymptom(id){
- if(!Object.hasOwn(symptoms,id))return;
- const s=symptoms[id];activeSymptom=id;
- for(const b of symptomButtons)b.setAttribute('aria-pressed',String(b.dataset.symptom===id));
- $('#symptom-heading').textContent=s.title;$('#symptom-copy').textContent=s.copy;
- const box=$('.symptom-answer');box.classList.remove('changed');
- if(!reduce.matches)requestAnimationFrame(()=>{requestAnimationFrame(()=>box.classList.add('changed'))});
-}
-symptomButtons.forEach(b=>b.addEventListener('click',()=>setSymptom(b.dataset.symptom)));
-$('#book-symptom').addEventListener('click',()=>{
- const value=symptoms[activeSymptom].label+'.';
- if(!details.value.trim()||details.value===previousPrefill){details.value=value;previousPrefill=value}
- else if(!details.value.includes(value)){
-  const merged=value+' '+details.value;
-  if(merged.length<=details.maxLength){details.value=merged;previousPrefill=''}
- }
- refreshPreview();highlight(details);
- $('#book-symptom').href=bookingPage+encodeURIComponent(buildMessage() || 'Здравствуйте! Хочу записаться на осмотр. '+details.value);
+"use strict";
+const menu = document.querySelector(".menu");
+document.addEventListener("click", (e) => {
+  if (menu.open && (!menu.contains(e.target) || e.target.closest("a")))
+    menu.open = false;
 });
-function handleOldLink(){
- const match=/^#services\?filter=(noise|check|power)$/.exec(location.hash);
- if(match){setSymptom(match[1]);history.replaceState(null,'','#diagnostics');$('#diagnostics').scrollIntoView({behavior:'instant'})}
-}
-window.addEventListener('hashchange',handleOldLink);handleOldLink();
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.open) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  }
+});
+menu.addEventListener("focusout", (e) => {
+  if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+});
 
-const dialog=$('#process'), video=$('#process-video'), videoNote=$('#video-note');
-let activeService='',trigger=null,afterOrder=false;
-for(const b of document.querySelectorAll('[data-preview]'))b.addEventListener('click',()=>{
- const id=b.dataset.preview,s=window.AST_SERVICES?.[id];
- if(!s||!dialog.showModal)return;
- trigger=b;activeService=id;afterOrder=false;
- $('#process-title').textContent=s.title;
- $('#process-steps').replaceChildren(...s.steps.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
- videoNote.textContent='Иллюстрированный обзор · 18 секунд';
- video.poster='/media/'+id+'.webp?photo=1';video.src='/media/'+id+'.mp4?photo=1';
- video.hidden=false;dialog.showModal();
- if(!reduce.matches)video.play().catch(()=>{});
-});
-$('#close-process').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();video.hidden=true;if(afterOrder)serviceSelect.focus({preventScroll:true});else trigger?.focus({preventScroll:true})});
-video.addEventListener('error',()=>{if(dialog.open){video.hidden=true;videoNote.textContent='Видео не загрузилось. Этапы можно прочитать ниже.'}});
-$('#order').addEventListener('click',()=>{serviceSelect.value=activeService;refreshPreview();highlight(serviceSelect);afterOrder=true;dialog.close();if(location.hash!=='#contacts')history.pushState(null,'','#contacts');$('#contacts').scrollIntoView()});
-function buildMessage(){
- const car=form.elements.car.value.trim();
- if(!car)return '';
- const service=serviceSelect.options[serviceSelect.selectedIndex]?.textContent.trim();
- const comment=details.value.trim();
- return ['Здравствуйте, AST.CAT! Хочу записаться на осмотр.','Автомобиль: '+car,'Услуга: '+service,comment?'Что беспокоит: '+comment:''].filter(Boolean).join('\n');
-}
-function refreshPreview(){
- const msg=buildMessage();
- preview.hidden=!msg;
- previewText.textContent=msg;
-}
-function highlight(field){
- if(reduce.matches)return;
- field.classList.remove('prefill-flash');
- requestAnimationFrame(()=>{requestAnimationFrame(()=>field.classList.add('prefill-flash'))});
-}
-form.addEventListener('input',refreshPreview);
-form.addEventListener('change',refreshPreview);
-window.addEventListener('pageshow',refreshPreview);
-refreshPreview();
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const msg=buildMessage();
- if(!msg){form.elements.car.value='';form.elements.car.reportValidity();return}
- location.assign(bookingPage+encodeURIComponent(msg));
-});
-if('IntersectionObserver' in window){
- const dock=$('.mobile-dock');
- const heroCta=$('.hero-cta'), contact=$('#contacts');
- let heroPassed=false,contactVisible=false;
- const syncDock=()=>{const hide=!heroPassed||contactVisible;dock.classList.toggle('dock-away',hide);dock.inert=hide};
- syncDock();
- const dockObserver=new IntersectionObserver(entries=>{
-  for(const e of entries){
-   if(e.target===heroCta)heroPassed=!e.isIntersecting&&e.boundingClientRect.bottom<=(e.rootBounds?.top??0);
-   if(e.target===contact)contactVisible=e.isIntersecting;
+const form = document.querySelector("#request");
+if (form) {
+  const { car, details } = form.elements;
+  const draft = form.querySelector(".draft p");
+  const direct = document.querySelector(".direct");
+  const destination = new URL(direct.href);
+  const services = JSON.parse(form.dataset.services);
+  let preset = "";
+  function refresh() {
+    const message = details.value.trim();
+    const reason =
+      form.querySelector(":checked")?.dataset.msg ||
+      (message ? "" : form.dataset.default);
+    draft.textContent = [
+      form.dataset.greeting,
+      reason,
+      car.value.trim(),
+      message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    destination.searchParams.set("text", draft.textContent);
+    direct.href = destination.href;
   }
-  syncDock();
- },{threshold:0,rootMargin:'-96px 0px -42px 0px'});
- dockObserver.observe(heroCta);dockObserver.observe(contact);
- if(!reduce.matches){
-  const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target)}},{threshold:.08});
-  for(const x of document.querySelectorAll('.cards>.card,.visit>li,.story,.faq-list')){
-   if(x.getBoundingClientRect().top>innerHeight){x.classList.add('reveal','pending');io.observe(x)}
+  function loadRequest() {
+    const service = new URLSearchParams(location.search).get("service");
+    if (service === "estimate") form.elements.issue.value = service;
+    else if (Object.hasOwn(services, service)) {
+      details.value = services[service];
+      preset = details.value;
+    }
+    const legacy = new URLSearchParams(location.hash.slice(1)).get("text");
+    if (legacy) details.value = legacy.slice(0, details.maxLength);
+    const old = /^#services\?filter=(noise|check|power)$/.exec(location.hash);
+    if (old) {
+      if (old[1] === "power") details.value = "Пропала тяга.";
+      else form.elements.issue.value = old[1];
+      history.replaceState(null, "", "#diagnostics");
+      form.scrollIntoView();
+    }
+    refresh();
   }
- }
+  form.hidden = false;
+  form.addEventListener("input", (e) => {
+    if (e.target.name === "issue" && details.value === preset)
+      details.value = "";
+    if (e.target.name !== "car") preset = "";
+    refresh();
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    refresh();
+    location.assign(destination.href);
+  });
+  loadRequest();
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("hashchange", () => {
+    if (/^#(text=|services\?filter=)/.test(location.hash)) loadRequest();
+  });
+}
+for (const cover of document.querySelectorAll("[data-film]")) {
+  const video = cover.nextElementSibling;
+  cover.hidden = false;
+  cover.addEventListener("click", () => {
+    for (const player of document.querySelectorAll("video")) player.pause();
+    cover.hidden = true;
+    video.hidden = false;
+    video.poster = "/media/" + cover.dataset.film + ".jpg";
+    video.src = "/media/" + cover.dataset.film + ".mp4";
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {
+      /* Native controls remain available if play is blocked. */
+    });
+  });
+  video.addEventListener(
+    "error",
+    () => {
+      video.hidden = true;
+      const notice = document.createElement("p");
+      notice.setAttribute("role", "status");
+      notice.textContent = "Видео недоступно. Прочитайте памятку ниже.";
+      video.after(notice);
+    },
+    { once: true },
+  );
+}
+if (
+  "IntersectionObserver" in window &&
+  !matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+          entry.target.classList.add("entered");
+          observer.unobserve(entry.target);
+        }
+    },
+    { threshold: 0.25 },
+  );
+  document
+    .querySelectorAll(".work figure,.screen")
+    .forEach((el) => observer.observe(el));
+}
+if (form && "IntersectionObserver" in window) {
+  const bar = document.querySelector(".dock");
+  new IntersectionObserver(([entry]) => {
+    bar.classList.toggle("quiet", entry.isIntersecting);
+  }).observe(form);
+}
+
+const model = document.querySelector(".explorer");
+if (model) {
+  const modes = model.querySelector(".modes");
+  const replay = modes.querySelector(".replay");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  modes.hidden = false;
+  model.addEventListener("animationend", (event) => {
+    if (event.animationName === "through")
+      model.classList.remove("running", "flow");
+  });
+  function display(mode) {
+    model.classList.remove("running", "flow");
+    model.classList.toggle("whole", mode === "whole");
+    for (const choice of modes.querySelectorAll("[data-view]"))
+      choice.setAttribute("aria-pressed", String(mode === choice.dataset.view));
+    model.querySelector("#cat-title").textContent =
+      mode === "whole"
+        ? "Автомобильный катализатор в сборе"
+        : "Автомобильный катализатор в разрезе";
+  }
+  function animate() {
+    const restarting = model.matches(".running, .flow");
+    display("cut");
+    replay.hidden = reduced.matches;
+    if (!reduced.matches) {
+      // Cancel either stream before restarting it with the intro delay.
+      if (restarting) void model.offsetWidth;
+      model.classList.add("running");
+    }
+  }
+  modes.addEventListener("click", (e) => {
+    const preset = e.target.closest("[data-view]");
+    if (!preset) return;
+    if (
+      preset.dataset.view === "cut" &&
+      preset.getAttribute("aria-pressed") === "true"
+    ) {
+      animate();
+      return;
+    }
+    display(preset.dataset.view);
+    if (preset.dataset.view === "cut") model.classList.add("flow");
+  });
+  replay.addEventListener("click", animate);
+  reduced.addEventListener("change", animate);
+  // Start the first visible frame with the shell closed. With a deep link
+  // the illustration should wait until the customer scrolls back up to it.
+  const opensAtTop =
+    !location.hash || /^#(top|main|start)$/.test(location.hash);
+  if (
+    opensAtTop &&
+    window.scrollY === 0 &&
+    model.getBoundingClientRect().top < innerHeight
+  ) {
+    animate();
+  } else if ("IntersectionObserver" in window) {
+    const once = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.intersectionRatio >= 0.25)) {
+          animate();
+          once.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    once.observe(model);
+  } else animate();
 }

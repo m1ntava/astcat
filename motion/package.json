@@ -1,0 +1,39 @@
+{
+  "name": "motion",
+  "version": "1.0.0",
+  "description": "AST.CAT customer guides",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "render": "remotion render Visit ../media/visit.mp4 --codec=h264 --crf=19 --concurrency=3 && remotion still Visit ../media/visit.jpg --frame=55 --jpeg-quality=80 --scale=0.75 && remotion render Estimate ../media/estimate.mp4 --codec=h264 --crf=19 --concurrency=3 && remotion still Estimate ../media/estimate.jpg --frame=55 --jpeg-quality=80 --scale=0.75",
+    "predev": "node prepare.mjs",
+    "prerender": "node prepare.mjs",
+    "prelint": "node prepare.mjs",
+    "prebuild": "node prepare.mjs"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

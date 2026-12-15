@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Купе, вид сбоку">
+<defs>
+<linearGradient id="alloy" x1="0" x2=".1" y2="1">
+<stop stop-color="#fcfcfc"/><stop offset=".22" stop-color="#8295ad"/><stop offset=".37" stop-color="#dfe3e8"/><stop offset=".43" stop-color="#fff"/><stop offset=".57" stop-color="#8497ae"/><stop offset=".76" stop-color="#485e7c"/><stop offset=".99" stop-color="#abc0d5"/>
+</linearGradient>
+<linearGradient id="glass-auto" x1="0" x2=".26" y2="1">
+<stop stop-color="#303641"/><stop offset=".65" stop-color="#14181d"/><stop offset="1" stop-color="#08090b"/>
+</linearGradient>
+<g id="rim">
+ <circle r="69" fill="#111216" stroke="#3a4048" stroke-width="3"/>
+ <circle r="62" fill="#0b0d11" stroke="#30343a"/>
+ <circle r="54" fill="#111317" stroke="#b7bfc8" stroke-width="3"/>
+ <circle r="42" stroke="#545860" fill="#333840"/>
+ <circle r="35" stroke="#1a1c20" stroke-width="3" stroke-dasharray="2 5" fill="none"/>
+ <path d="M28-27Q52-10 36 23L23 18 22-22Z" fill="#145fed"/>
+ <g class="spokes">
+ <path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(0)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(36)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(72)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(108)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(144)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(180)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(216)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(252)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(288)"/>
+<path d="M-5-8 -7-26 -4-51 2-51 2-29 4-9Z" fill="url(#alloy)" stroke="#212329" stroke-width="1.6" transform="rotate(324)"/>
+ <circle r="15" fill="#646a72" stroke="#181b20" stroke-width="3"/><circle r="8" fill="#111317" stroke="#eee"/>
+ </g>
+</g>
+</defs>
+<path d="M34 268H866" stroke="#717883" stroke-width="1.5"/>
+<g stroke-linejoin="round">
+<path d="M54 177 133 142 780 149 832 213 686 232H193L66 210Z" fill="#050608"/>
+<path d="M45 193 57 164 54 135 65 112 55 102 144 99 199 90Q285 46 353 39 445 33 489 46 535 57 645 111 772 122 817 143L851 172 858 216 870 225 763 225Q765 124 691 124 617 123 613 225H288Q290 122 214 122 137 122 137 218L59 203Z" fill="url(#alloy)" stroke="#546479" stroke-width="2.5"/>
+<path d="M53 167 122 167 103 178H53ZM85 125 75 119 183 112 144 127Z" fill="#26292e"/>
+<path d="M57 124 153 119 132 138 58 138Z" fill="#111317"/><path d="m60 126 79-3-14 9H61Z" fill="#ed343f"/>
+<path d="M216 97Q302 50 371 49 457 48 484 54 525 62 612 108L269 103Z" fill="url(#glass-auto)" stroke="#272b32" stroke-width="6"/>
+<path d="M247 95 358 54 318 99ZM388 53 497 60 432 103 355 100Z" fill="#afbcd0" opacity=".14"/>
+<path d="m349 51-30 51h23l23-51M566 85l15 22h41Z" fill="#0f1217"/>
+<path d="M337 53 308 104 304 153 314 205 563 202Q589 129 572 106M141 113Q314 100 603 113L789 139M86 144l49-1M62 196l71 14M776 176l61-5" fill="none" stroke="#32353c" stroke-width="2"/>
+<path d="M293 215 312 205 593 187 567 211ZM615 137l-18 40-13-6 5-33Z" fill="#343b43"/>
+<path d="M293 221h306l-12-7H321Zm13-80 289-9-6 7Zm450 12 63-3 22 17-50 1Z" fill="#e9edf3"/>
+<path d="m739 139 83 9 20 20-35-3-54-15Z" fill="#171b20"/>
+<path d="m762 147 42 5 16 8-17-2Z" fill="white" stroke="#f5fcff" stroke-width="2"/>
+<path d="m837 178 12-3 7 37-26 1-14-17Zm-58 11 37 3-12 22h-23Z" fill="#101216"/>
+<path d="M762 217h100l12 10H761ZM289 224h324v6H286ZM137 219l-83-10-11-17h40l16 14 38 6Z" fill="#15181e" stroke="#525962" stroke-width="2"/>
+<path d="M546 111 536 97Q543 82 571 89L573 101 555 105l3 8Z" fill="#191d22"/>
+<path d="M536 96q12-17 35-5l2 5Z" fill="#a4aeb8"/>
+<rect x="344" y="122" width="39" height="6" rx="3" fill="#343a45"/>
+<path d="M45 197h29l5 10H43Z" fill="#11151a" stroke="#969fa9" stroke-width="3"/>
+<use href="#rim" x="213" y="198"/><use href="#rim" x="689" y="198"/>
+</g></svg>
